@@ -1,0 +1,1355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portafolio WURI 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabecera con conteos y cronograma; navegación por páginas (hash): Resumen, Casos, Mapa, Ruta por área, Riesgos y método, y una página por caso con botón Volver. Fondo blanco, un solo tema claro deliberado. */
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --ink:#231F20; --ink-2:#575153; --ink-3:#878183; --line:#e6e3e4; --soft:#f5f4f4;
+  --rojo:#FF0E49; --negro:#231F20;
+  --guinda:#D10A3D; --guinda-soft:#ffe8ee;
+  --listo:#009860; --listo-soft:#e3f4ec;
+  --alto:#0075B0;  --alto-soft:#e3f0f7;
+  --medio:#CA6F1E; --medio-soft:#fbefe4;
+  --inicial:#FF0E49; --inicial-soft:#ffe8ee;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:.2px}
+h2{font-size:1.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px;line-height:1.1}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:var(--guinda)}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--guinda);font-family:var(--f-display)}
+.eyebrow::before{content:"» ";color:var(--rojo)}
+.muted{color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+
+/* Cabecera */
+.masthead{background:var(--rojo);color:#fff;position:relative;overflow:hidden}
+.hero{position:relative}
+.masthead::after{content:"";position:absolute;top:0;bottom:0;right:0;width:34%;background:var(--negro);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+.masthead::before{display:none;content:"";position:absolute;right:3%;bottom:10px;z-index:1;font-family:var(--f-display);font-weight:900;font-size:3.2rem;letter-spacing:-4px;color:var(--rojo);opacity:.9;line-height:1}
+.hero .wrap{position:relative;z-index:2;padding-block:22px 30px}
+.hero .eyebrow{color:#fff;opacity:.9}
+.hero .eyebrow::before{color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.5px;max-width:22ch}
+.hero h1 span{display:block;color:var(--negro)}
+.sub{color:#fff;margin-top:10px;font-size:1.05rem;max-width:56ch;opacity:.95}
+.top{position:relative;z-index:2}
+.top .wrap{padding-block:4px 24px}
+.count{box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.c-banco{border-top-color:#8a8486!important;background:#f5f4f4!important} .c-banco b{color:#575153}
+.count{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--negro);border-radius:6px;padding:12px 14px;display:grid;gap:2px}
+.count b{font-family:var(--f-display);font-size:2.2rem;font-weight:900;line-height:1}
+.count span{font-size:.82rem;color:var(--ink-2)}
+.c-listo{border-top:4px solid var(--listo)} .c-listo b{color:var(--listo)}
+.c-alto{border-top:4px solid var(--alto)} .c-alto b{color:var(--alto)}
+.c-medio{border-top:4px solid var(--medio)} .c-medio b{color:var(--medio)}
+.c-inicial{border-top:4px solid var(--inicial)} .c-inicial b{color:var(--inicial)}
+
+/* Cronograma */
+.crono-t{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--line);margin-top:12px}
+.tl > div{padding:14px 12px 0 0;position:relative;font-size:.86rem;color:var(--ink-2)}
+.tl > div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink-3)}
+.tl b{display:block;font-family:var(--f-display);font-size:1.08rem;color:var(--ink)}
+.tl .st{display:inline-block;font-size:.7rem;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:4px}
+.tl .done::before{background:var(--listo);border-color:var(--listo)}
+.tl .done .st{background:var(--listo-soft);color:var(--listo)}
+.tl .now::before{background:var(--guinda);border-color:var(--guinda);box-shadow:0 0 0 4px var(--guinda-soft)}
+.tl .now .st{background:var(--guinda);color:#fff}
+.tl .next .st{background:var(--soft);color:var(--ink-3)}
+.tl .key b{color:var(--guinda)}
+
+/* Navegación */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#ECEBEB;border-bottom:1px solid #dcdada;border-top:1px solid #dcdada}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-weight:500;padding:12px 12px 10px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--guinda)}
+.nav a[aria-current="page"]{color:var(--negro);border-bottom-color:var(--rojo);font-weight:700}
+
+.view{padding-block:28px 12px}
+.view[hidden]{display:none}
+.block{margin-bottom:36px}
+.sec-head{display:grid;gap:4px;margin-bottom:16px}
+.sec-head p{color:var(--ink-2);max-width:78ch}
+
+/* Cómo evaluamos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.step .n{font-family:var(--f-display);font-weight:700;font-size:1.5rem;color:var(--guinda);line-height:1}
+.step b{font-family:var(--f-display);font-size:1.1rem}
+.step p{font-size:.9rem;color:var(--ink-2)}
+.crit5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.c5{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:.84rem;color:var(--ink-2)}
+.c5 b{display:block;font-size:.95rem;color:var(--ink)}
+.c5 small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--guinda);font-weight:600;margin-bottom:2px}
+.example{margin-top:14px;border:1px dashed var(--line);border-radius:8px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.92rem}
+.example .eq{font-family:var(--f-display);font-size:1.15rem}
+.example .eq b{color:var(--listo)}
+.ranges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.range{border-left:4px solid;padding:8px 12px;background:var(--soft);border-radius:0 6px 6px 0}
+.range b{font-family:var(--f-display);font-size:1.1rem}
+.range div{font-size:.86rem;color:var(--ink-2)}
+.r-listo{border-color:var(--listo)} .r-listo b{color:var(--listo)}
+.r-alto{border-color:var(--alto)} .r-alto b{color:var(--alto)}
+.r-medio{border-color:var(--medio)} .r-medio b{color:var(--medio)}
+.r-inicial{border-color:var(--inicial)} .r-inicial b{color:var(--inicial)}
+
+/* Filtros y barras */
+.filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:12px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup > span{font-size:.78rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.chip{font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip:hover{border-color:var(--guinda);color:var(--guinda)}
+.chip[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
+.bars{border:1px solid var(--line);border-radius:8px;padding:14px 16px 10px}
+.bars-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--ink-2);margin-bottom:10px}
+.bars-legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bars-legend .pot{width:2px;height:12px;background:var(--ink);border-radius:0}
+.barrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 96px;gap:12px;align-items:center;padding:6px 4px;border-radius:4px;text-decoration:none;color:inherit}
+.barrow:hover{background:var(--soft)}
+.barrow:hover .lbl span{color:var(--guinda);text-decoration:underline;text-underline-offset:3px}
+.barrow .lbl{display:flex;gap:8px;align-items:baseline;min-width:0}
+.barrow .lbl b{font-family:var(--f-display);font-weight:700;color:var(--guinda);width:26px;flex:none}
+.barrow .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+.track{position:relative;height:14px;background:var(--soft);border-radius:0 4px 4px 0}
+.track i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0}
+.track .potf{opacity:.28}
+.track .potm{top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:0}
+.track .tick{top:-4px;bottom:-4px;width:0;border-left:1px dashed var(--ink-3);opacity:.6;border-radius:0}
+.barrow .val{font-variant-numeric:tabular-nums;font-size:.88rem;text-align:right;white-space:nowrap}
+.barrow .val b{font-family:var(--f-display);font-size:1.15rem}
+.axis{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 96px;gap:12px;padding:2px 4px}
+.axis .scale{position:relative;height:16px;font-size:.72rem;color:var(--ink-3)}
+.axis .scale span{position:absolute;transform:translateX(-50%)}
+.axis .scale span:first-child{transform:none}
+.axis .scale span:last-child{transform:translateX(-100%)}
+
+.agree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ag{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.ag svg{color:var(--listo);margin-top:3px}
+.ag b{display:block;font-family:var(--f-display);font-size:1.1rem}
+
+/* Tarjetas de casos */
+.eje-title{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;border-bottom:2px solid var(--guinda);padding-bottom:6px}
+.eje-title:first-child{margin-top:0}
+.eje-title b{font-family:var(--f-display);font-size:1.4rem;color:var(--guinda)}
+.eje-title span{color:var(--ink-2);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:8px;text-decoration:none;color:inherit;align-content:start}
+.card:hover{border-color:var(--guinda)}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.code{font-family:var(--f-display);font-weight:900;color:#fff;background:var(--rojo);border-radius:6px;display:grid;place-items:center}
+.card .code{width:38px;height:38px;font-size:1.1rem}
+.card .pc{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1}
+.card h3{font-size:1.08rem;line-height:1.2}
+.card .cat{font-size:.82rem;color:var(--ink-2)}
+.card .mini{height:6px;background:var(--soft);border-radius:0 3px 3px 0;position:relative}
+.card .mini i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.card .ft{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-3)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-listo{color:var(--listo);background:var(--listo-soft)}
+.p-alto{color:var(--alto);background:var(--alto-soft)}
+.p-medio{color:var(--medio);background:var(--medio-soft)}
+.p-inicial{color:var(--inicial);background:var(--inicial-soft)}
+
+/* Página de caso */
+.casebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 12px;font-size:.88rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--guinda);color:var(--guinda)}
+.btn.primary{background:var(--rojo);border-color:var(--rojo);color:#fff;font-weight:600}
+.btn.primary:hover{background:#d90a3c;color:#fff}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.pager{display:flex;gap:8px}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.chead .code{width:58px;height:58px;font-size:1.6rem}
+.chead h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.15}
+.chead .meta{font-size:.88rem;color:var(--ink-2);margin-top:4px}
+.chead .score{display:grid;justify-items:end;gap:6px}
+.chead .score b{font-family:var(--f-display);font-size:2.6rem;line-height:1}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;margin-top:22px}
+.blk{display:grid;gap:8px;align-content:start}
+.blk + .blk{margin-top:18px}
+.blk-t{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.catbox{background:var(--soft);border-radius:8px;padding:14px 16px}
+.catbox h3{font-size:1.05rem;color:var(--guinda)}
+.catbox ul{margin:8px 0 0;padding-left:18px;display:grid;gap:3px;font-size:.88rem;color:var(--ink-2)}
+.resp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.resp li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:.92rem}
+.resp li svg{color:var(--guinda);margin-top:2px;width:16px;height:16px}
+.resp li b{font-weight:600}
+.crit{display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:118px 1fr 42px;gap:8px;align-items:center}
+.cr .n{font-size:.86rem;font-weight:600}
+.cr .t{height:8px;background:var(--soft);border-radius:0 3px 3px 0;position:relative}
+.cr .t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0}
+.cr .v{font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+.cr .why{grid-column:1/-1;font-size:.86rem;color:var(--ink-2);margin-top:-4px}
+.pend{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.pend-row{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,200px);gap:14px;padding:12px 14px;border-top:1px solid var(--line);font-size:.9rem;align-items:start}
+.pend-row:first-child{border-top:0}
+.pend-row.prio{background:#fffaf2}
+.pend-row .what{font-weight:500}
+.pend-row .wy{display:block;font-size:.85rem;color:var(--ink-2);margin-top:3px;font-weight:400}
+.tag{font-size:.72rem;font-weight:600;border-radius:4px;padding:2px 7px;display:inline-block;white-space:nowrap}
+.t-prio{background:var(--medio-soft);color:#8a4610}
+.t-comp{background:var(--soft);color:var(--ink-2)}
+.pend-row .dim{display:block;font-size:.74rem;color:var(--ink-3);margin-top:4px}
+.area{font-size:.82rem;color:var(--ink-2)}
+.gain{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.92rem;background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:14px}
+.gain b{font-family:var(--f-display);font-size:1.25rem}
+.wdoc{border:1px solid var(--line);border-left:5px solid var(--rojo);border-radius:0 8px 8px 0;padding:16px 18px;margin:0 0 22px;background:var(--bg)}
+.wdoc-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.wdoc-h p{font-size:.9rem;color:var(--ink-2);margin:4px 0 0;max-width:70ch}
+.wdoc .resp li svg{color:var(--listo)}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.wcard{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:10px;align-content:start;background:var(--bg)}
+.wc-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.wc-h b{display:block;font-weight:600}.wc-h small{color:var(--ink-3);font-size:.8rem}
+.wcard p{font-size:.88rem;color:var(--ink-2);margin:0}
+.wc-a{display:flex;flex-wrap:wrap;gap:8px}
+.more{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:22px}
+.more p{font-size:.9rem;color:var(--ink-2);max-width:70ch}
+
+/* Mapa */
+.map{display:grid;gap:6px;overflow-x:auto;padding-bottom:4px}
+.map-row{display:grid;grid-template-columns:120px repeat(8,minmax(92px,1fr));gap:6px;min-width:880px}
+.map-eje{font-family:var(--f-display);font-weight:600;font-size:.95rem;display:flex;align-items:center;color:var(--guinda);line-height:1.1}
+.cell{border:1px dashed var(--line);border-radius:6px;padding:7px 8px;min-height:78px;display:grid;align-content:start;gap:2px;font-size:.74rem;color:var(--ink-3)}
+.cell b{font-family:var(--f-display);font-size:.95rem;color:var(--ink-3)}
+.cell.on{border-style:solid;border-left-width:4px;color:var(--ink-2);text-decoration:none}
+.cell.on b{color:var(--ink)}
+.cell.on .pc{font-family:var(--f-display);font-size:1.05rem;font-weight:700}
+.cell.on:hover{background:var(--soft)}
+.note{margin-top:12px;border-left:4px solid var(--alto);background:var(--alto-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.9rem;max-width:90ch}
+
+/* Ruta por área */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ar{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.ar h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline}
+.ar h3 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-3);font-weight:400}
+.ar ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.ar li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:.87rem}
+.ar li a{font-family:var(--f-display);font-weight:700;font-size:1rem;text-decoration:none}
+.ar li.c{color:var(--ink-2)}
+
+/* Riesgos y método */
+.rk{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:.9rem}
+.rk svg{color:var(--medio);margin-top:2px}
+.rk b{display:block}
+.rubric{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;background:var(--soft)}
+footer{margin-top:0}
+footer .wrap{padding-block:18px 28px;font-size:.8rem;color:var(--ink-3)}
+
+
+/* Cálculo */
+.calc{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:12px}
+.calc-pick{display:flex;gap:10px;align-items:center}
+.calc-pick label{font-size:.78rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.calc-pick select{font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg);color:var(--ink);max-width:100%}
+.calc > *{min-width:0}
+.calc-table{overflow-x:auto}
+.calc-pick select{min-width:0;width:100%;max-width:420px}
+.calc-table tfoot td{border-top:2px solid var(--ink-3);border-bottom:0}
+.calc-res{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:12px}
+.calc-res > div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc-res .eq{font-family:var(--f-display);font-size:1.25rem}
+.who ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.who li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.who li span{color:var(--ink-2);white-space:nowrap}
+.brandbar{position:relative;z-index:2}
+.brandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:14px}
+.brandbar .logo{height:26px;width:auto;display:block}
+.brandbar span{font-family:var(--f-display);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.brandbar .wrap{position:relative;z-index:2}
+.crono{border-top:4px solid var(--rojo);margin-top:28px;background:var(--negro);color:#fff}
+.crono .tl{border-top-color:#4d4749}
+.crono .tl > div{color:#d4cfd1}
+.crono .tl b{color:#fff}
+.crono .tl > div::before{background:var(--negro);border-color:#8f898b}
+.crono .tl .key b{color:var(--rojo)}
+.crono .tl .next .st{background:#3b3537;color:#d4cfd1}
+.crono .tl .now::before{background:var(--rojo);border-color:var(--rojo);box-shadow:0 0 0 4px rgba(255,14,73,.3)}
+.crono .tl .now .st{background:var(--rojo);color:#fff}
+.crono .wrap{padding-block:24px 30px}
+.crono .crono-t{font-family:var(--f-display);font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:.06em}
+.crono .crono-t svg{color:var(--rojo);width:22px;height:22px}
+.cell .cn{color:var(--ink);font-size:.84rem;font-weight:600;line-height:1.25}
+.cell .ct{font-size:.72rem;color:var(--ink-3);line-height:1.2}
+.cell{overflow-wrap:anywhere}
+.cell.on .pc small{font-size:.75rem;color:var(--ink-3);font-weight:500}
+.map-row{min-width:960px}
+.cell{min-height:96px}
+.bars-legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* Responsables y cálculo en caso */
+.team{display:grid;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.team-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem}
+.team-row:first-child{border-top:0}
+.team-row .ar-n{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;border:1px solid rgba(0,0,0,.08)}
+.team-row .rs b{font-weight:600}
+.team-row .rs > span:not(.cnt){display:block;color:var(--ink-2);font-size:.85rem}
+.team-row .cnt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pend-row .area b{display:block;color:var(--ink);font-weight:600;font-size:.82rem}
+.formula{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fx{border:1px solid var(--line);border-left:4px solid var(--rojo);border-radius:0 8px 8px 0;padding:12px 16px}
+.fx b{display:block;font-family:var(--f-display);font-size:1.2rem;font-weight:700}
+.fx span{font-size:.9rem;color:var(--ink-2)}
+.c5{border-top:3px solid var(--negro)}
+.c5:nth-child(-n+3){border-top-color:var(--rojo)}
+
+.casebar.bottom{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.r100{border:1px solid var(--line);border-top:4px solid var(--negro);border-radius:8px;padding:14px 16px;display:grid;gap:10px}
+.r100 > p{font-size:.92rem;color:var(--ink-2)}
+.r100-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:.92rem}
+.r100-row b{display:block;font-weight:600}
+.r100-row small{color:var(--ink-3);font-size:.8rem}
+.r100 .full{color:var(--listo);font-weight:600}
+
+.banco{display:grid;gap:14px}
+.bk{border:1px solid var(--line);border-left:5px solid #8a8486;border-radius:0 8px 8px 0;padding:16px 18px;display:grid;gap:12px}
+.bk-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.bk-h .ti{display:flex;gap:12px;align-items:center;min-width:0}
+.bk-h .code{width:42px;height:42px;font-size:1.15rem;background:var(--negro)}
+.bk-h h3{font-size:1.15rem;line-height:1.2}
+.bk-h small{display:block;color:var(--ink-2);font-size:.82rem}
+.bk-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.fbbox{display:grid;gap:8px}
+.fbd{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem}
+.fbd.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.fbd li::marker{color:var(--rojo)}
+.bk-g p,.bk-g li{font-size:.9rem}
+.bk-g ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.fbq{background:var(--soft);border-left:3px solid var(--rojo);padding:8px 12px;border-radius:0 6px 6px 0}
+.pill.p-banco{color:#575153;background:#ecebeb}
+.bannerb{border:1px solid #dcdada;background:#f5f4f4;border-left:5px solid var(--negro);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:18px;display:grid;gap:4px;font-size:.92rem}
+.bannerb b{font-family:var(--f-display);font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.cell.bco{border-style:solid;border-left-width:4px;border-left-color:#8a8486;background:#f5f4f4;text-decoration:none}
+.cell.bco .cn{color:var(--ink-2)}
+.cell.bco .tg{font-size:.72rem;font-weight:600;color:var(--ink-2)}
+
+.condt{font-style:normal;font-size:.78rem;color:#8a4610;font-weight:600}
+.bannerb.cond{border-left-color:var(--medio);background:#fffaf2;border-color:#f3dcc4}
+.bannerb.cond b{color:#8a4610}
+
+.integ ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.integ li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;font-size:.9rem;align-items:start}
+.integ li a{font-family:var(--f-display);font-weight:800;color:#fff;background:var(--negro);border-radius:4px;text-align:center;text-decoration:none;padding:1px 0}
+.integ{background:#fffaf2;border:1px solid #f3dcc4;border-radius:8px;padding:10px 14px}
+
+@media (max-width:900px){
+  .counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps,.ranges,.agree,.areas,.cards{grid-template-columns:1fr 1fr}
+  .crit5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cgrid{grid-template-columns:1fr}
+  .formula{grid-template-columns:1fr}
+  .bk-g{grid-template-columns:1fr}
+  .fbd.two{grid-template-columns:1fr}
+  .counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r100-row{grid-template-columns:1fr}
+  .team-row{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .pend-row{grid-template-columns:118px minmax(0,1fr)}
+  .pend-row .area{grid-column:2}
+  .rk{grid-template-columns:24px minmax(0,1fr)}
+  .rk > div:last-child{grid-column:2}
+}
+@media (max-width:560px){
+  .masthead::after,.masthead::before{display:none}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.ranges,.agree,.areas,.cards{grid-template-columns:1fr}
+  .crit5{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .barrow,.axis{grid-template-columns:minmax(0,1fr) 64px;row-gap:4px}
+  .barrow .lbl{grid-column:1/-1}
+  .axis .sp{display:none}
+  .barrow .val{grid-column:2;grid-row:2}
+  .axis .scale{grid-column:1}
+  .chead{grid-template-columns:auto minmax(0,1fr)}
+  .chead .score{grid-column:1/-1;justify-items:start;display:flex;align-items:center;gap:10px}
+  .pend-row{grid-template-columns:1fr}
+  .pend-row .area{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<div class="masthead">
+<div class="brandbar"><div class="wrap"><img class="logo" src="data:image/png;base64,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" alt="SISE" width="105" height="26"><span>Escuela de Educación Superior SISE · Innovación Educativa y Transformación Digital</span></div></div>
+<header class="hero">
+  <div class="wrap">
+    <h1>Ranking WURI 2027 <span>Portafolio SISE</span></h1>
+    <p class="sub">9 casos que postularemos al Ranking WURI 2027: cuánto avanzó cada uno, qué le falta y qué área lo entrega. Otros 7 quedan como proyectos independientes para WURI 2028 y otros concursos; parte de su información se integra en los 9.</p>
+  </div>
+</header>
+<div class="top">
+  <div class="wrap">
+    <div class="counts">
+      <div class="count"><b class="num" data-count="total">11</b><span>casos que postularemos</span></div>
+      <div class="count c-listo"><b class="num" data-count="listo">3</b><span>Listo · 80–100%</span></div>
+      <div class="count c-alto"><b class="num" data-count="alto">8</b><span>Avance alto · 70–79%</span></div>
+      <div class="count c-medio"><b class="num" data-count="medio">5</b><span>Avance medio · 60–69%</span></div>
+      <div class="count c-inicial"><b class="num" data-count="inicial">0</b><span>Avance inicial · menos de 60%</span></div>
+      <div class="count c-banco"><b class="num" data-count="banco">5</b><span>Banco · WURI 2028 y otros concursos</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap" id="navlinks">
+    <a href="#como-evaluamos" data-v="como-evaluamos">Cómo evaluamos</a>
+    <a href="#avance" data-v="avance">Avance por proyecto</a>
+    <a href="#categorias" data-v="categorias">Casos por categoría</a>
+    <a href="#wuri-2028" data-v="wuri-2028">WURI 2028 y otros concursos</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- CÓMO EVALUAMOS -->
+  <div class="view" id="v-como-evaluamos">
+    <div class="block">
+      <div class="sec-head">
+        <div class="eyebrow">Cómo evaluamos cada caso</div>
+        <h2>Cinco criterios con la lógica del jurado WURI</h2>
+        <p>WURI califica cada caso por su innovación, su implementación y su impacto. A esos tres criterios sumamos dos que deciden si el caso compite bien: el encaje con la categoría oficial y la completitud de la ficha. Cada criterio vale de 0 a 3 puntos.</p>
+      </div>
+      <div class="crit5">
+        <div class="c5"><small>Criterio WURI</small><b>Innovación</b>Qué tan original es frente a otras instituciones técnicas.</div>
+        <div class="c5"><small>Criterio WURI</small><b>Implementación</b>Si está ejecutado, con hitos y evidencia verificable.</div>
+        <div class="c5"><small>Criterio WURI</small><b>Impacto</b>Si tiene cifras reales de cambio en personas o procesos.</div>
+        <div class="c5"><small>Control propio</small><b>Encaje</b>Si responde a los temas de la categoría oficial WURI.</div>
+        <div class="c5"><small>Control propio</small><b>Completitud</b>Si la ficha y sus evidencias están completas y enlazadas.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="sec-head">
+        <div class="eyebrow">Qué nos da esta calificación</div>
+        <h2>Un porcentaje de avance y un rango para cada caso</h2>
+        <p>La suma de los cinco criterios (máximo 15 puntos) se expresa sobre 100. Ese porcentaje dice qué tan preparado está el caso para competir, y el rango dice qué hacer con él.</p>
+      </div>
+      <div class="ranges" style="margin-top:0">
+        <div class="range r-listo"><b>Listo · 80–100%</b><div>Se carga al sistema WURI con ajustes de redacción.</div></div>
+        <div class="range r-alto"><b>Avance alto · 70–79%</b><div>Le faltan uno o dos pendientes puntuales para pasar a Listo.</div></div>
+        <div class="range r-medio"><b>Avance medio · 60–69%</b><div>Le faltan cifras de impacto y evidencias clave del área.</div></div>
+        <div class="range r-inicial"><b>Avance inicial · &lt;60%</b><div>Requiere trabajo de fondo. Hoy ningún caso está aquí.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="sec-head">
+        <div class="eyebrow">Cruce con los pendientes</div>
+        <h2>Del avance actual al avance posible</h2>
+        <p>Cada pendiente prioritario corrige un criterio y lo sube un punto. Así obtenemos el avance que alcanza el caso si el área entrega al 4 de diciembre. El cálculo de cada caso está en su detalle.</p>
+      </div>
+      <div class="formula">
+        <div class="fx"><b>Avance actual = puntos ÷ 15</b><span>Suma de los cinco criterios calificados en la ficha.</span></div>
+        <div class="fx"><b>Avance posible = (puntos + 1 por criterio corregido) ÷ 15</b><span>Solo suman los criterios que tienen un pendiente prioritario; ningún criterio pasa de 3.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVANCE -->
+  <div class="view" id="v-avance" hidden>
+    <div class="sec-head">
+      <div class="eyebrow">Avance por proyecto</div>
+      <h2>Dónde está cada caso y hasta dónde puede llegar</h2>
+      <p>La barra sólida es el avance actual; la zona clara y la marca negra, el avance que alcanza si el área entrega sus pendientes prioritarios al 4 de diciembre. Haz clic en un caso para abrir su detalle.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtros">
+      <div class="fgroup" id="f-eje"><span>Eje</span></div>
+      <div class="fgroup" id="f-rango"><span>Rango</span></div>
+    </div>
+    <div class="bars">
+      <div class="bars-legend">
+        <span><i style="background:var(--listo)"></i>Listo</span>
+        <span><i style="background:var(--alto)"></i>Avance alto</span>
+        <span><i style="background:var(--medio)"></i>Avance medio</span>
+        <span><i class="pot"></i>Avance posible al cerrar pendientes</span>
+      </div>
+      <div id="barlist"></div>
+      <div class="axis"><span class="sp"></span><div class="scale" id="scale"></div><span class="sp"></span></div>
+    </div>
+    <div class="sec-head" style="margin-top:34px">
+      <div class="eyebrow">Informes en formato oficial WURI</div>
+      <h2>Los 9 casos ya están en el formato del sistema WURI</h2>
+      <p>Cada informe sigue la plantilla oficial WURI 2027, respeta el límite de 999 palabras por campo y marca en amarillo lo que falta, con su responsable. Abre el informe o entra al caso para ver qué cambió respecto a la ficha anterior.</p>
+    </div>
+    <div class="wlist" id="wlist"></div>
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <div class="view" id="v-categorias" hidden>
+    <div class="sec-head">
+      <div class="eyebrow">Casos por categoría</div>
+      <h2>Dónde postulamos dentro de las 32 categorías WURI</h2>
+      <p>Postulamos en 9 de las 32 categorías. Cada casilla con caso muestra su avance; haz clic para abrir su detalle. Las casillas grises son casos del banco para WURI 2028 y las punteadas no tienen caso en este ciclo.</p>
+    </div>
+    <div class="bars-legend" style="margin-bottom:10px">
+      <span><i style="background:var(--listo)"></i>Listo</span>
+      <span><i style="background:var(--alto)"></i>Avance alto</span>
+      <span><i style="background:var(--medio)"></i>Avance medio</span>
+    </div>
+    <div class="map" id="map"></div>
+    <div class="note"><b>Eje D (With Whom to Innovate?).</b> WURI confirmó por correo que GCG1–GCG4 equivalen a D1–D4 y NSG1–NSG4 equivalen a D5–D8, y que no hay requisito ni ejemplo para estas categorías. En este ciclo no tenemos casos asignados al eje D.</div>
+  </div>
+
+  <!-- BANCO 2028 -->
+  <div class="view" id="v-wuri-2028" hidden>
+    <div class="sec-head">
+      <div class="eyebrow">Banco de proyectos</div>
+      <h2>Casos para WURI 2028 y otros concursos de innovación</h2>
+      <p>Con las observaciones recibidas, estos siete casos no postulan en WURI 2027 y quedan como proyectos independientes para el próximo año. Parte de su información se integra en los casos que sí postulan. Cada uno indica por qué, qué necesita para competir y en qué concurso conviene presentarlo cuando esté listo.</p>
+    </div>
+    <div class="bars" style="margin-bottom:22px">
+      <div class="blk-t" style="margin-bottom:8px">Avance actual y avance posible de los casos en proyección</div>
+      <div class="bars-legend">
+        <span><i style="background:#575153"></i>Avance actual</span>
+        <span><i style="background:#575153;opacity:.28"></i>Avance posible al cerrar sus pendientes</span>
+        <span><i class="pot" style="background:var(--rojo)"></i>Meta para postular: 80% (Listo)</span>
+      </div>
+      <div id="bancoBars"></div>
+      <div class="axis"><span class="sp"></span><div class="scale" id="scale2"></div><span class="sp"></span></div>
+    </div>
+    <div class="blk-t" style="margin-bottom:10px">Detalle por caso</div>
+    <div class="banco" id="banco"></div>
+  </div>
+
+  <!-- CASO -->
+  <div class="view" id="v-caso" hidden></div>
+</main>
+
+<section class="crono">
+  <div class="wrap">
+    <div class="crono-t"><svg class="i"><use href="#i-cal"/></svg>Cronograma de trabajo</div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Ranking WURI 2027 · Escuela de Educación Superior SISE · Grupo EducaD · Innovación Educativa y Transformación Digital</div></footer>
+
+<script>
+const DIMS=[["I","Innovación"],["M","Implementación"],["P","Impacto"],["E","Encaje"],["C","Completitud"]];
+const DIMN=Object.fromEntries(DIMS);
+const AREAS={
+  RET:"Retención y Experiencia del Servicio Educativo",CD:"Calidad Digital",BIE:"Bienestar Estudiantil",EMP:"Empleabilidad y Emprendimiento",
+  EHAC:"Escuela de Hotelería y Arte Culinario",IETD:"Innovación Educativa y Transformación Digital",GN:"Escuela de Gestión y Negocios",
+  SAL:"Escuela de Salud",GG:"Gerencia General",TI:"TI del Grupo EducaD",SG:"Secretaría General",GD:"Gestión Docente",GC:"Gestión Curricular",
+  DIS:"Escuela de Diseño",PUB:"Escuela de Publicidad",ETI:"Escuela de Tecnologías de la Información",BAN:"Escuela de Banca y Finanzas",ALU:"Investigación, Innovación y Comunidad Alumni",ESC:"Todas las áreas del caso"
+};
+const EJES={A:"For Whom to Innovate? · Para quién innovar",B:"How to Innovate? · Cómo innovar",C:"What to Innovate? · Qué innovar"};
+const SP="https://grupoeducad.sharepoint.com/:";
+/* s: [Innovación, Implementación, Impacto, Encaje, Completitud] de 0 a 3
+   p: [prioritario(1/0), qué falta, por qué lo pide WURI, área, criterio que sube] */
+const CASES=[
+{c:"A1",cat:"Apoyo y Compromiso Estudiantil",n:"Ruta Wiñay SISE",full:"Ruta Wiñay SISE: acompañamiento integral del primer ciclo al primer empleo",
+ proj:"Wiñay Together SISE + Te Esperamos en Clase + Gestión del Egresado y Empleabilidad",area:"Retención · Bienestar · Empleabilidad · Comunidad Alumni",ch:"Marco Chuquizuta",
+ link:SP+"w:/s/direccionacademicasise/IQD7kiEaEWBmRIBY9YhkLwogAX3BCjKeHb3EeHNfx_fIsAI?e=dQSv2T",
+ th:["Apoyo antes y al inicio: información accesible y mentoría","En el campus: consejería académica, psicológica y profesional","Egreso: red de exalumnos y colocación laboral","Bienestar, asistencia financiera y participación estudiantil","Casos presentados con nombres reales de estudiantes"],
+ s:[2,2,2,3,2],
+ r:"La Ruta Wiñay SISE acompaña al estudiante en las tres etapas que mira esta categoría. Al inicio, con diagnóstico y consejería desde las primeras semanas (Wiñay Together). Durante la carrera, con un sistema de alerta temprana que detecta la inasistencia, deriva al área que resuelve y no cierra el caso hasta verificar que el estudiante volvió a clase (Te Esperamos en Clase). Al egresar, con ferias de empleabilidad, bolsa de trabajo y una comunidad de egresados. Cuatro áreas trabajan sobre el mismo estudiante con un recorrido semana a semana.",
+ resp:[["En el campus","619 atenciones de consejería en mayo; 440 nacieron del diagnóstico temprano y no de una solicitud del estudiante."],["Permanencia","Alerta temprana automatizada, con priorización de llamadas, derivación y verificación del retorno."],["Egreso","Despega SISE reunió a 1,161 participantes y 43 empresas (metas: 1,000 y 35); 96% la valoró positivamente."],["Comunidad","Más de 3,180 egresados conectados con talleres de actualización y reclutamientos."]],
+ w:{I:"Articula cuatro servicios en un solo recorrido con alertas automatizadas. Cada servicio por separado es conocido; la integración es lo poco común.",M:"Wiñay Together y Despega SISE están ejecutados. Te Esperamos en Clase solo tiene pruebas técnicas, sin estudiantes reales.",P:"Hay cifras de atención y empleabilidad, pero falta la tasa de deserción, que es el resultado central del caso.",E:"Cubre las etapas previa, en el campus y de egreso que describe la categoría.",C:"Ficha completa en estructura; faltan testimonios con nombre real y algunos datos de recursos."},
+ p:[[1,"Tasa de deserción 2025 (línea base) y 2026, y porcentaje de abandono en primer ciclo.","Es el resultado que el jurado espera ver en apoyo estudiantil: sin él, el caso muestra servicios pero no su efecto en la permanencia.","RET","P"],
+    [1,"Resultados de Te Esperamos en Clase con estudiantes reales de al menos una escuela: alertas emitidas, estudiantes contactados, derivados y retornos verificados.","WURI califica lo que está ejecutado; hoy el sistema de alerta solo tiene pruebas técnicas.","CD","M"],
+    [0,"Dos o tres testimonios de estudiantes acompañados, con nombre real y autorización escrita (Ley 29733).","La categoría recomienda presentar los casos con los nombres reales de los estudiantes.","BIE"],
+    [0,"Contrataciones confirmadas de Despega SISE y convenios de empleabilidad vigentes.","Respalda la colocación laboral, uno de los temas de la etapa de egreso.","EMP"],
+    [0,"Número de becas y monto de la Beca Solidaridad 2026.","La categoría valora la asistencia financiera como parte del bienestar.","BIE"]]},
+{c:"A2",cat:"Movilidad Estudiantil y Apertura Internacional",n:"SISE Global Experience",full:"SISE Global Experience: pasantías internacionales en alta cocina con el Grupo IXO",
+ proj:"SISE Global Experience: pasantías internacionales en alta cocina con el Grupo IXO",area:"Escuela de Hotelería y Arte Culinario",ch:"Juneth Valverde",
+ link:SP+"w:/s/direccionacademicasise/IQDCc7Mj4hOFTb-84HftwkaWARB69c7kvZ64mSKhpPirlmg?e=VPGqU2",
+ th:["Intercambio estudiantil y colaboración entre instituciones","Alianzas nacionales e internacionales entre instituciones educativas","Apertura, intercambio de conocimientos e integración de buenas prácticas","Casos presentados con nombres reales de estudiantes"],
+ s:[2,3,1,3,2],
+ r:"SISE Global Experience abre la formación gastronómica al mundo con pasantías profesionales presenciales de estudiantes y egresados en los restaurantes del Grupo IXO en España, entre ellos Mugaritz, con dos estrellas Michelin. Los pasantes se seleccionan con nominación docente y una competencia gastronómica con examen teórico y evaluación técnica, y cada pasantía se formaliza con un convenio tripartito entre el estudiante, la institución y el restaurante.",
+ resp:[["Movilidad internacional","4 pasantes en España en 2026, 2 de ellos en Mugaritz: una vía de movilidad poco frecuente para estudiantes de formación técnica."],["Alianza","Acuerdo con un grupo gastronómico internacional que recibe pasantes cada año."],["Continuidad","Convocatoria 2027 en marcha, con selección por mérito."]],
+ w:{I:"La movilidad hacia la alta cocina internacional desde una institución técnica es poco común en el país.",M:"Las pasantías 2026 se realizaron con convenios y registro de seguimiento.",P:"No hay medición de las competencias que desarrollaron los pasantes ni de su situación laboral; el impacto solo se describe.",E:"Movilidad estudiantil y apertura internacional son el núcleo de la categoría.",C:"Los convenios tienen inconsistencias y faltan las autorizaciones para usar nombres reales."},
+ p:[[1,"Resultados de los 4 pasantes: encuesta o autoevaluación de competencias, informe final de prácticas y situación laboral actual.","El jurado evalúa el impacto en el estudiante; hoy la experiencia se describe pero no se mide.","EHAC","P"],
+    [1,"Autorización escrita de los 4 pasantes para presentar el caso con su nombre e imagen (Ley 29733).","La categoría recomienda presentar los casos con los nombres reales de los estudiantes.","EHAC","C"],
+    [1,"Convenios de Mugaritz corregidos (indican «2025» y uno nombra al otro pasante) y convenio marco o cartas de coordinación SISE–Grupo IXO.","Son la prueba de la alianza institucional que la categoría pide demostrar.","EHAC","C"],
+    [0,"Alianza o intercambio con una institución educativa extranjera (por ejemplo, confirmar si Gastronomie France lo es).","La categoría destaca la colaboración entre instituciones educativas, no solo con empresas.","EHAC"],
+    [0,"Postulantes, estudiantes evaluados y seleccionados por convocatoria, y por qué viajaron 4 si se anuncian unos 10 cupos al año.","Muestra el alcance real y la capacidad de crecer del programa.","EHAC"]]},
+{c:"A3",cat:"Aplicación Industrial",n:"Misión SISE",full:"Misión SISE: aprendizaje virtual con escenarios reales de negocios",
+ proj:"Misión SISE – Aprendizaje Virtual con Escenarios Reales de Negocios",area:"Innovación Educativa y Transformación Digital · Cursos Transversales",ch:"Leoncio Orellana · Krizia Baylon",
+ link:SP+"w:/s/direccionacademicasise/IQCMNhNXs7EIQJVFitmgZLijAUt0YoT-InIBsv3Fwj6lHGE?e=P1eF0U",
+ th:["Alianzas y colaboraciones con la industria","Relevancia del programa académico para la industria","Habilidades orientadas al sector","Retroalimentación continua de los socios de la industria","Socios presentados con sus nombres reales"],
+ s:[2,3,3,3,2],
+ r:"Misión SISE lleva la industria al aula virtual. Gerentes de siete empresas reales co-crean los casos, acompañan a los estudiantes en vivo y evalúan sus soluciones en un escape room final. El curso transversal de empleabilidad se rediseñó con Cycle Learning, retos gamificados vinculados a evaluaciones auténticas y apoyo de IA, y se probó con cuatro escenarios y un grupo de control.",
+ resp:[["Socios con nombre real","7 gerentes de Glencore, Inetum, Cosmo International, Workout, Transportes Montano, Grupo Minero Bonanza y Swissôtel Lima."],["Habilidades para el sector","Más estudiantes terminaron el curso: 78.7% y 76.2% en los escenarios rediseñados frente a 65.3% del grupo control, en 633 estudiantes de 4 escuelas."],["Retroalimentación de la industria","Los gerentes evalúan en vivo y las evaluaciones auténticas del segundo MVP promediaron 18.5 y 18.7 sobre 20."],["Reconocimiento","Paper y panel aceptados en IFE Conference 2027 (Springer) y nominación al Edulink Next-Gen Award 2026."]],
+ w:{I:"Combinación poco común de gamificación, gerentes reales en vivo e IA en un curso virtual técnico.",M:"Dos MVP cerrados, con guías docentes, sílabos rediseñados e informe ejecutivo.",P:"La mejora en finalización está medida contra un grupo de control.",E:"Responde a alianzas con la industria, habilidades para el sector y retroalimentación de socios con nombre real.",C:"Falta la base del NPS y la constancia escrita de los socios."},
+ p:[[1,"Base de la encuesta NPS con su número de respuestas.","El jurado verifica las cifras; un NPS sin base resta credibilidad a todo el caso.","IETD","C"],
+    [1,"Carta o testimonio escrito de al menos dos gerentes aliados, con nombre, cargo, empresa y su autorización.","La categoría pide socios de la industria con nombres reales y valora su retroalimentación continua.","IETD","C"],
+    [0,"Avance de la tercera fase y metas 2027–2029: cursos, secciones, estudiantes y gerentes aliados.","Demuestra que el modelo continúa y escala.","IETD"]]},
+{c:"A4",cat:"Cultura y Ecosistema Emprendedor",n:"Think Up SISE",full:"Think Up SISE: ecosistema emprendedor con mentores docentes y retos reales de la industria",
+ proj:"Think Up SISE + Top Mentor",area:"Emprendimiento – Empleabilidad y Emprendimiento",ch:"Luis Abel Torres",
+ link:SP+"w:/s/direccionacademicasise/IQBBpSUwj00kQJo_f-qPK_LBAYJNbuU21NlNLN33A7vqWoo?e=G4UF3o",
+ th:["Programas de emprendimiento integrados a la formación","Servicios de apoyo: mentorías y formación","Comunidad emprendedora y cultura colaborativa","Historias de éxito y emprendimientos creados","Alianzas con la industria, con nombres reales"],
+ s:[2,3,2,3,1],
+ r:"Think Up SISE construye el ecosistema emprendedor de la institución con dos piezas que se alimentan entre sí: retos reales planteados por empresas e instituciones aliadas, que los estudiantes resuelven en equipo, y Top Mentor, que forma a los docentes como mentores de emprendimiento. Opera sin costo institucional, con aportes en especie de aliados y escuelas.",
+ resp:[["Mentoría","Top Mentor formó a 105 docentes como mentores (meta: 100) con 94% de satisfacción."],["Alianzas","Retos de tres sectores en 2026: un gobierno local, un operador logístico y una startup de tecnología para salud."],["Comunidad","39 mentores registrados en el concurso internacional Innovation Challenge 2026 y 8 en Laboratorio de Emprendimientos."]],
+ w:{I:"Retos reales con aliados y docentes formados como mentores; poco común en institutos técnicos.",M:"Las ediciones de los retos y Top Mentor se ejecutaron en 2026.",P:"Top Mentor está medido; los retos no tienen registro de estudiantes, equipos ni ganadores por edición.",E:"Responde a mentoría, cultura emprendedora y alianzas con la industria.",C:"Varias evidencias declaradas no se adjuntaron y faltan historias de éxito."},
+ p:[[1,"Registro por edición de los retos Think Up: estudiantes, equipos, proyectos y ganadores.","Sin participación medida, el jurado no puede valorar el alcance de la cultura emprendedora entre estudiantes.","EMP","P"],
+    [1,"Una historia de éxito: un equipo o emprendimiento mentoreado que llegó a un concurso, obtuvo financiamiento o se implementó con una empresa.","La categoría pide historias de éxito y trayectoria en la creación de emprendimientos.","EMP","P"],
+    [1,"Resultados de Top Mentor 2.0 que sustenten las cifras de 130 certificados y 40 mentores activos.","Son cifras centrales del caso y hoy no tienen respaldo documental.","EMP","C"],
+    [0,"Testimonios en video de los 4 mentores y aliados presentados con nombre real.","La categoría recomienda que los socios aparezcan con sus nombres reales.","EMP"]]},
+{c:"A5",cat:"Gestión de Crisis",n:"Ecosistema Salud SISE",full:"Ecosistema Salud SISE: preparación, movilización y navegación comunitaria en salud",
+ proj:"Ecosistema Salud SISE (EFSRT + Brigada de Salud + Campaña Salud SISE + Fenómeno del Niño)",area:"Escuela de Salud",ch:"Geraldine Guzmán",
+ link:SP+"w:/s/direccionacademicasise/IQD_R1sXYilJSbos31kcLfk0AWPSJzQeZBclJV7LeTnX2h4?e=XkpG1u",
+ th:["Sistemas institucionales de evaluación de riesgos y respuesta ante emergencias","Colaboración con gobierno, industria y sociedad civil","Adaptación a la crisis climática","Resiliencia social a largo plazo"],
+ s:[2,2,2,3,2],
+ r:"Ecosistema Salud SISE es la capacidad de respuesta sanitaria de la institución ante emergencias como el Fenómeno del Niño. Prepara a estudiantes y docentes con práctica supervisada y simulación de alta fidelidad, moviliza a la brigada junto con el gobierno local y la red de salud pública para llevar atención al territorio, y acompaña a las personas derivadas hasta el servicio que necesitan.",
+ resp:[["Colaboración con el Estado","Municipalidad de Independencia, DIRIS Lima Norte y Científica coordinaron servicios en una misma jornada."],["Respuesta","348 atenciones y 28 estudiantes movilizados en una sola jornada comunitaria."],["Preparación","Talleres mensuales de soporte vital, emergencias clínicas y transporte en ambulancia con simulación de alta fidelidad."]],
+ w:{I:"Medir si la persona derivada llegó al servicio (navegación comunitaria) es un resultado poco común.",M:"La campaña está ejecutada; el protocolo de activación con aliados y el piloto de navegación siguen pendientes.",P:"Hay atenciones registradas, pero aún no cuántas personas derivadas accedieron al servicio indicado.",E:"Cubre preparación, respuesta y colaboración con el Estado, que es lo que pide la categoría.",C:"Hay inconsistencias de presupuesto y de fechas en las cartas."},
+ p:[[1,"Protocolo de activación ante emergencias firmado, o acta de acuerdo, con al menos un aliado (Municipalidad de Independencia o DIRIS Lima Norte).","La categoría evalúa sistemas institucionales de respuesta; sin protocolo, el caso muestra una campaña y no una capacidad instalada.","SAL","M"],
+    [1,"Resultado del piloto de navegación del 27 de noviembre: personas derivadas y cuántas accedieron a la mamografía.","Es el resultado que diferencia al caso: acceso efectivo a la atención, no solo atenciones en la jornada.","SAL","P"],
+    [0,"Vínculo explícito con el Fenómeno del Niño: riesgos identificados, plan de activación y simulacro.","Conecta el caso con la adaptación a la crisis climática que menciona la categoría.","SAL"],
+    [0,"Corregir el presupuesto (total de S/ 5,500 frente a partidas que suman S/ 3,500) y el año de las cartas, que dicen 2025.","Son inconsistencias que el jurado puede detectar.","SAL"]]},
+{c:"A8",cat:"Respuestas basadas en los ODS y ESG",n:"SISE Acompaña Emprendedores",full:"SISE Acompaña Emprendedores: aprendizaje-servicio para el trabajo decente y la reducción de desigualdades",
+ proj:"SISE Acompaña Emprendedores: Asesoría Estudiantil a Emprendedores SISE + Crece Tu Negocio",area:"Escuela de Gestión y Negocios · Empleabilidad y Emprendimiento",ch:"Veruska Mori · Bruno Mansilla",
+ link:SP+"w:/s/direccionacademicasise/IQDqdDNLXuXSTLakrwo6yQojAflpnagRXhws07MgdeWSWGA?e=Jjgf33",
+ th:["ODS integrados en la formación y la participación comunitaria","Reducción de las desigualdades","Preparar a los estudiantes para un futuro sostenible","Principios ESG y alianzas"],
+ s:[2,3,3,3,2],
+ r:"SISE Acompaña Emprendedores pone a estudiantes y docentes al servicio de emprendedores y MYPES de Lima con un modelo de aprendizaje-servicio. Los estudiantes aplican lo que aprenden en su carrera para fortalecer negocios reales, y los emprendedores reciben capacitación y asesoría gratuitas y se quedan con un producto concreto para su negocio. Siempre trabaja con un aliado del territorio y responde a los ODS 8 (trabajo decente), 10 (reducción de desigualdades) y 17 (alianzas).",
+ resp:[["ODS 8 y 10","119 emprendedores y MYPES acompañados sin costo en seis programas de 2026."],["ODS 17","6 aliados públicos y privados; 4 ediciones con la Municipalidad de Santiago de Surco."],["ODS en la formación","98 estudiantes aplicaron su carrera en negocios reales, con reportes de metas y resultados en cada edición."]],
+ w:{I:"Mentoría de varias carreras, con IA generativa, aplicada a negocios reales; poco común.",M:"Seis programas ejecutados, cada uno con reporte de metas y resultados.",P:"Metas y resultados por edición, separados para emprendedores y estudiantes.",E:"Respuesta concreta a ODS con aliados del territorio, como pide la categoría.",C:"Faltan documentos de los aliados y el perfil de los emprendedores."},
+ p:[[1,"Cartas o comunicaciones de los aliados que acrediten la colaboración.","Hacen verificable el ODS 17, que hoy solo se ve en los logos de los reportes.","GN","C"],
+    [1,"Perfil de los emprendedores atendidos: porcentaje de mujeres, formalidad y tamaño del negocio.","Demuestra la reducción de desigualdades (ODS 10) y sostiene la mención al ODS 5.","GN","C"],
+    [0,"Seguimiento a 30 días: cuántos emprendedores aplicaron al menos una recomendación.","Pasa de medir satisfacción a medir cambio en el negocio.","EMP"],
+    [0,"Horas de prácticas preprofesionales (EFSRT) reconocidas a los estudiantes.","Muestra que los ODS están integrados en la formación, como pide la categoría.","GN"]]},
+{c:"B1",cat:"Liderazgo Visionario",n:"Liderazgo Visionario",full:"Luis Melgarejo Suárez: liderazgo visionario para una escuela técnica sostenida en datos",
+ proj:"Luis Melgarejo Suárez – Liderazgo Visionario (Gerente General SISE)",area:"Gerencia General",ch:"Luis Melgarejo Suárez",
+ link:SP+"w:/s/direccionacademicasise/IQBjWIhcyLz4TbinJK8i3eaLAR9viWmwJIK04AjSLQf9oxk?e=Arqkeu",
+ th:["Una visión clara e inspiradora, comunicada a la institución","Comprensión del panorama cambiante de la educación superior","Anticipación de retos futuros","Innovación para mantener la relevancia institucional"],
+ s:[2,3,3,2,1],
+ r:"Presenta cómo el Gerente General formuló una visión de transformación para la Escuela de Educación Superior SISE en cuatro pilares (ecosistema y calidad, IA en el aprendizaje, procesos con IA y gestión por datos), anticipó el cambio hacia la educación virtual y lo convirtió en resultados medibles de matrícula, retención, calidad docente y posicionamiento.",
+ resp:[["Anticipación","La modalidad virtual de dos años creció 460% en nuevos matriculados y es el motor del crecimiento con alcance nacional."],["Gestión por datos","La conversión de inscritos a matrícula pasó de 81% a 97%; los nuevos matriculados crecieron 15% en agosto de 2026."],["Retención y calidad","La deserción temprana bajó de 13% a 3% y la satisfacción con los docentes subió de 8.88 a 9.22."],["Posicionamiento","10 programas licenciados y única institución técnica del Perú en la red AIGEN del Tec de Monterrey."]],
+ w:{I:"Gestión por datos e IA en una institución técnica; poco común en el sector.",M:"Transformación documentada en informes ejecutivos mensuales de febrero a agosto.",P:"Indicadores de matrícula, conversión, deserción y satisfacción con comparación anual.",E:"La categoría evalúa la visión del líder; la ficha muestra resultados, pero no la visión en sus propias palabras.",C:"Faltan la visión escrita, los testimonios y la fuente de un indicador."},
+ p:[[1,"Enunciado de visión 2027–2030 en palabras del Gerente General, con tres prioridades y sus metas.","La categoría evalúa una visión clara y comunicada; hoy el caso muestra resultados pero no la visión que los guió.","GG","E"],
+    [1,"Dos o tres testimonios de directivos, docentes o aliados sobre cómo esa visión los movilizó.","La categoría valora la capacidad del líder de inspirar y motivar a la comunidad.","GG","C"],
+    [0,"Cómo se comunicó la visión: reuniones, documentos o eventos, con fechas.","Demuestra que la visión se comunicó y no solo se formuló.","GG"],
+    [0,"Fuente del indicador de +28% de matrícula en titulación y año de inicio de la gestión.","El jurado puede pedir el respaldo de cada cifra.","GG"]]},
+{c:"B2",cat:"Gestión Basada en el Empoderamiento",n:"Clubes Empresariales y Líderes SISE",full:"Clubes Empresariales y Líderes SISE: estudiantes que lideran la conexión con el sector empresarial",
+ proj:"Clubes Empresariales SISE: CONOCER / ACCIONAR / CONECTAR + Club Líderes + Brigada Salud + Gastronomía",area:"Escuelas de Gestión y Negocios, TI, Hotelería y Arte Culinario, y Salud",ch:"Direcciones de escuela",
+ link:SP+"f:/s/direccionacademicasise/IgALFCnostScTJeTLTEHPrbUAWb-b7lAR2T-lFrHEoQ4m9A?e=JG7hwr",
+ th:["Gestión que cede privilegios tradicionales para liderar mejor","Colaboración entre docentes, administrativos, estudiantes y socios externos","Comunicación y resolución de conflictos","Inspirar y motivar hacia objetivos comunes"],
+ s:[2,2,1,2,2],
+ r:"Las cuatro escuelas ceden a sus estudiantes el liderazgo de la conexión con el sector empresarial. Cada una tiene un club que los propios estudiantes dirigen con la dinámica CONOCER / ACCIONAR / CONECTAR, mientras las escuelas y los docentes acompañan, asignan recursos y abren puertas con empresas y aliados. Los estudiantes proponen actividades, se organizan por sede y orientan a sus compañeros.",
+ resp:[["Liderazgo distribuido","Líderes Pioneros pasó de 14 a cerca de 30 estudiantes, con delegados por sede y derecho a participar en las decisiones."],["Recursos cedidos","S/ 4,000 asignados al Club de Tecnología en 2026; cada escuela financia y gestiona su club."],["Responsabilidades reales","Brigadistas a cargo del seguimiento de las personas atendidas en campañas de salud."]],
+ w:{I:"Clubes liderados por estudiantes con una dinámica común; poco común en institutos técnicos.",M:"Los clubes de Gestión y Tecnología operan; Gastronomía y la Brigada no documentan su liderazgo.",P:"No hay participantes medidos con la misma base ni satisfacción por club.",E:"La categoría mira cómo la gestión cede decisiones; falta mostrar qué deciden los estudiantes.",C:"La tabla de indicadores de los cuatro clubes tiene varias celdas vacías."},
+ p:[[1,"Decisiones que tomaron los estudiantes en cada club (por ejemplo, quién propuso e invitó a los ponentes), con un acta o plan de trabajo.","Es la prueba del empoderamiento: la categoría evalúa que la gestión ceda decisiones.","GN","E"],
+    [1,"Encuesta breve a los líderes de los cuatro clubes sobre decisiones y competencias desarrolladas, y participantes por club con la misma base.","Sin cifras comparables, el impacto del modelo no se puede demostrar.","ETI","P"],
+    [1,"Organización y líderes del Club de Gastronomía y de la Brigada SISE Salud.","Completa el modelo de cuatro escuelas que presenta el caso.","EHAC","C"],
+    [0,"Año de origen de cada club y presupuesto anual de los clubes de Gestión, Gastronomía y Salud.","Muestra continuidad y los recursos que la institución cede.","ESC"]]},
+{c:"B3",cat:"Transformación Digital e IA en Estrategia y Gestión",n:"Fábrica de Contenidos IA",full:"Fábrica de Contenidos IA: producción académica gobernada, medible y escalable",
+ proj:"Fábrica de Contenidos IA (Ecosistema IA Académico SISE)",area:"IETD – Educación Virtual · TI del Grupo EducaD",ch:"Mauricio Méndez · Leonardo (TI)",
+ link:SP+"w:/s/direccionacademicasise/IQBWoawWIkBgSqyO6BHSTXIDAQMurL0jZ8krzJlaHKZEb04?e=OjJHUU",
+ th:["IA integrada en la planificación y la gobernanza","Rediseño de operaciones con datos y decisiones inteligentes","Gobernanza digital: transparencia, eficiencia y seguridad","Automatización de servicios","Alfabetización digital del personal"],
+ s:[3,2,1,3,2],
+ r:"La Fábrica de Contenidos IA rediseña cómo la institución produce sus cursos virtuales. Siete agentes de IA especializados generan sesiones, guiones, recursos, evaluaciones y rúbricas sobre un mismo contexto académico, con control de calidad automático, aprobación humana obligatoria para todo producto crítico y registro de cada decisión. Es un marco de gobernanza de la IA aplicado a la operación académica.",
+ resp:[["Gobernanza digital","Seis roles, bandeja de revisiones, auditoría y trazabilidad de cada producto."],["Rediseño de la operación","De 6 asistentes aislados (3,355 conversaciones) a 7 agentes con contexto compartido."],["Eficiencia","En las sesiones medidas, el guion semanal pasó de 2–3 horas a unos 30 minutos."]],
+ w:{I:"Producción académica gobernada con agentes de IA; pionera entre institutos técnicos.",M:"La plataforma está en piloto con usuarios reales, aún sin fecha de cierre.",P:"Las mejoras de tiempo vienen de sesiones medidas sin confirmar en Jira; no hay resultados de piloto.",E:"Transformación digital y de IA en la gestión académica, con gobernanza explícita.",C:"Faltan cifras del piloto y una demostración accesible sin cuenta institucional."},
+ p:[[1,"Tiempos de línea base y del piloto registrados en Jira, con el número de semanas medidas.","El jurado evalúa impacto medible; la reducción de tiempo es el indicador principal y aún no está confirmada.","IETD","P"],
+    [1,"Cifras del piloto: cursos, usuarios, productos generados, aprobados, rechazados y publicados.","Demuestra que la plataforma opera con usuarios reales y que el control de calidad funciona.","IETD","C"],
+    [0,"Encuesta de experiencia de diseñadores y docentes (meta: 4.2 de 5) y dos o tres testimonios.","Muestra la adopción por el personal, que la categoría vincula con la alfabetización digital.","IETD"],
+    [0,"Video demostrativo de 2 a 3 minutos, sin datos internos de infraestructura.","El jurado no tiene acceso a la plataforma.","TI"]]},
+{c:"B4",cat:"Cultura/Valores",n:"Ecosistema de Cultura e Innovación",full:"Ecosistema de Cultura e Innovación SISE: aprender, experimentar, implementar y compartir",
+ proj:"Ecosistema de Cultura e Innovación SISE",area:"Innovación Educativa y Transformación Digital",ch:"Martín Rengifo · Guillermo Abadie",
+ link:SP+"w:/s/direccionacademicasise/IQAUhf6S2uoVRKCntLKTVi8AAcwSSv97HOPOHeQCgclmZDQ?e=X1HDHU",
+ th:["Cultura centrada en el estudiante y la industria","Creatividad, experimentación y apertura al cambio","Colaboración entre docentes, estudiantes y socios externos","Reconocimiento de la innovación y mejora continua"],
+ s:[2,2,2,3,1],
+ r:"Instala la innovación docente como valor institucional con un ciclo que se repite cada año: los docentes aprenden en el VII Encuentro de Innovación en Docencia, experimentan en la II Hackatón Docente diseñando soluciones para sus clases, implementan las propuestas ganadoras con financiamiento y comparten lo aprendido en Innova SISE. Científica participa como aliada académica.",
+ resp:[["Experimentación","6 prototipos de soluciones para clases virtuales, con equipos de docentes de 6 escuelas."],["Reconocimiento","S/ 1,500 y S/ 500 para implementar las dos propuestas ganadoras."],["Colaboración externa","Según su plan, el Encuentro reúne a 12 instituciones de 6 países."]],
+ w:{I:"Una hackatón docente orientada a soluciones implementables en el aula; poco común.",M:"La Hackatón está cerrada; los resultados del Encuentro del 20 de noviembre aún no están consolidados.",P:"Hay cifras de formación y prototipos, sin evidencia de cambio en el aula.",E:"Cultura institucional de innovación, experimentación y reconocimiento, como pide la categoría.",C:"Faltan resultados del Encuentro y encuestas de satisfacción."},
+ p:[[1,"Resultados del VII Encuentro: inscritos, asistentes, vistas de la transmisión, países conectados y ponentes.","Cierra la ejecución del componente central del caso.","IETD","M"],
+    [1,"Plan de implementación de las 2 propuestas ganadoras: curso, estudiantes alcanzados e indicador.","La categoría busca una cultura centrada en el estudiante; mostrar que la innovación llega al aula es el impacto que espera el jurado.","IETD","P"],
+    [1,"Resultados de las encuestas de satisfacción de la Hackatón y del Encuentro.","Respaldan la percepción de los docentes sobre la cultura que se construye.","IETD","C"],
+    [0,"Cifras de las ediciones anteriores del Encuentro (es la séptima).","Demuestra que la cultura se sostiene en el tiempo y no depende de un evento.","IETD"]]},
+{c:"B6",cat:"Infraestructura y Tecnología",n:"Plataformas Integradas SISE",full:"Plataformas Integradas SISE: un ecosistema digital para el ciclo de vida del estudiante y del docente",
+ proj:"Plataformas Integradas SISE: Canvas LMS + EducanET + Portal de Trámites + Incorporación Docente + Conecta SISE (comunicación estudiante-docente) + CRM Institucional (WhatsApp–Salesforce)",area:"Secretaría General · IETD · Gestión Docente · TI",ch:"Kevin Chávez",
+ link:SP+"w:/s/direccionacademicasise/IQDtxJ3oLkIeSqS3MWpOj8s6AV0e72HXjDrZR0q6dFQmcwE?e=ciQOta",
+ th:["Nuevas tecnologías para la educación y la investigación","Sistemas para el servicio a estudiantes","Tecnología integrada a las operaciones internas","Infraestructura para la relación con actores externos"],
+ s:[1,3,2,3,1],
+ r:"Plataformas Integradas SISE es la infraestructura digital que acompaña al docente desde su incorporación y al estudiante desde la matrícula hasta su diploma. Cubre las cuatro funciones que mira esta categoría: educación (Canvas LMS con Microsoft 365), servicio (Portal de Trámites, Conecta SISE y CRM institucional por WhatsApp–Salesforce), operaciones internas (Incorporación Docente, EducanET y Plataforma de Actas) y relación con actores externos (envíos validados al MINEDU).",
+ resp:[["Educación","13,000 licencias de Canvas LMS aseguradas para 2026–2029, con acceso único por Microsoft 365; 2,289 matrículas en AulaD."],["Servicio","682 diplomas gestionados en línea entre marzo y mayo de 2026, con fotografía digital y sin traslados a la sede."],["Actores externos","Envíos al MINEDU validados con trazabilidad desde PeopleSoft."]],
+ w:{I:"Las plataformas integradas son frecuentes en educación superior; el diferencial es la gobernanza por MCT en un Squad ágil.",M:"Las plataformas están en operación.",P:"Hay volumen de uso, pero no hay tiempos antes y después ni satisfacción de usuarios.",E:"Adopción de tecnología para educación, servicio, operación y actores externos, como pide la categoría.",C:"La ficha se completó con información de otros casos; faltan componentes e indicadores por plataforma."},
+ p:[[1,"Tiempo promedio de un trámite antes y después del Portal de Trámites, y satisfacción de los usuarios.","El jurado evalúa la eficacia de la tecnología adoptada; sin antes y después, el caso solo muestra volumen.","SG","P"],
+    [1,"Horas ahorradas por mes con la Plataforma de Actas, a partir del informe de tiempos.","Es la medida más directa del efecto en las operaciones internas.","SG","P"],
+    [1,"Conecta SISE y CRM institucional (WhatsApp–Salesforce): qué resuelven, usuarios y un indicador de cada uno.","Forman parte del alcance del caso, pero aún no están en la ficha.","TI","C"],
+    [1,"Docentes incorporados en 2026 y días de incorporación antes y ahora.","Cuantifica el efecto de la plataforma de Incorporación Docente.","GD","C"],
+    [0,"Capturas de cada plataforma y una publicación institucional sobre la entrega digital de grados y títulos.","Evidencia que el jurado puede verificar sin acceso interno.","IETD"]]},
+{c:"B7",cat:"Gestión Costo-Beneficio",n:"Modelo SISE de Valor Interno",full:"Modelo SISE de Valor Interno: talento y activos propios que optimizan costos, generan ingresos y forman",
+ proj:"Modelo SISE de Valor Interno: talento y activos propios que optimizan costos, generan ingresos y forman",area:"IETD (Educación Virtual) · Escuela de Publicidad · Escuela de Hotelería y Arte Culinario",ch:"Mauricio Méndez · Silvia Sumari",
+ link:SP+"w:/s/direccionacademicasise/IQBeF4oPFafGSqwadIN9cYi6Aeyiel9KRYihZzzXECYZt8s?e=7amFQj",
+ th:["Iniciativas que aumentan ingresos o reducen costos","Evaluación por retorno financiero y eficiencia","Asignación de recursos a lo que mejora la salud financiera","Rentabilidad que apoya los objetivos educativos"],
+ s:[2,2,2,3,2],
+ r:"El Modelo SISE de Valor Interno mejora la relación costo-beneficio produciendo con talento y activos propios lo que antes se compraba a terceros. Lo aplica en tres frentes: la formación docente (PAC Docente 2026, con autodiagnóstico y cursos propios en lugar de talleres pagados), la producción audiovisual (SISE TV y podcasts hechos por estudiantes) y los servicios gastronómicos (SISE Catering, que factura a la institución y al Grupo EducaD). Cada frente genera ahorro o ingreso y, a la vez, forma.",
+ resp:[["Ingresos","SISE Catering facturó S/ 20,289 en cinco meses de piloto."],["Ahorro","Producción audiovisual propia: 480 videos y 481 episodios de podcast desde 2021."],["Formación propia","763 matrículas docentes en los cursos del PAC, con ruta asignada por autodiagnóstico."]],
+ w:{I:"La misma lógica de producción interna aplicada a tres frentes distintos; poco común.",M:"El PAC está en curso y SISE Catering en reactivación.",P:"Hay ingresos y producción, pero no el ahorro frente al costo externo ni resultados del PAC.",E:"Eficiencia financiera con recursos propios que apoya la formación, como pide la categoría.",C:"Hay cifras contradictorias dentro de la ficha."},
+ p:[[1,"Ahorro anual por frente: costo de comprar el servicio afuera frente al costo de producirlo dentro (talleres docentes, producción audiovisual y catering).","La categoría evalúa retorno financiero; es la cifra que define el caso.","ESC","P"],
+    [1,"Resultados del PAC: docentes únicos que completaron y aprobaron, y credenciales emitidas.","Demuestra que el ahorro no sacrifica el objetivo educativo.","IETD","P"],
+    [1,"Confirmar el monto anual del medio propio (S/ 169,000 o S/ 60,000) y sus estudiantes activos (40 o 15).","Son cifras contradictorias que el jurado detectaría.","PUB","C"],
+    [0,"Servicios atendidos y estudiantes de SISE Catering en la reactivación 2026.","Muestra que el modelo de ingresos continúa.","EHAC"]]},
+{c:"B8",cat:"Marca y Reputación",n:"Marca SISE en Acción",full:"Marca SISE en Acción: reputación construida con talento estudiantil",
+ proj:"Marca SISE en Acción: Podcasts + Reality Cocina + SISE Fashion 2026 + SISE Comunicarte (TV-Radio) + Cumbre de Negocios SISE",area:"Escuelas de Diseño, Publicidad, Gestión y Negocios, y Hotelería y Arte Culinario",ch:"Canal Digital · Comunicaciones",
+ link:SP+"w:/s/direccionacademicasise/IQA8eGUZn3ORRp5EtcpE7qtKATSqEfoWzn3h6qfuud-l_Ho?e=pBNwyj",
+ th:["Estrategias creativas e innovadoras para la marca","Enfoques únicos para públicos diversos","Visibilidad e influencia","Posición competitiva y reputación sólida"],
+ s:[2,3,2,3,2],
+ r:"Marca SISE en Acción construye la reputación institucional con hechos visibles, hechos por estudiantes y presentados ante la industria, los medios y el público, en lugar de depender solo de la publicidad. Reúne SISE Fashion 2026, el medio propio SISE Comunicarte (TV, radio y podcasts), el reality de cocina y la Cumbre de Negocios SISE.",
+ resp:[["Visibilidad","9 notas en medios masivos y especializados sobre SISE Fashion 2026."],["Públicos diversos","135 outfits en 11 colecciones de 102 participantes de 6 sedes; 44 organizaciones del sector moda invitadas."],["Medio propio","5 años de operación continua: 480 videos y 481 episodios, con más de 60 coberturas externas."]],
+ w:{I:"Reputación construida con producción estudiantil visible; poco común como estrategia de marca.",M:"Desfile, medio propio y Cumbre ejecutados.",P:"Hay alcance de prensa y producción, pero faltan vistas, interacciones y resultados de la Cumbre.",E:"Estrategias creativas para fortalecer la marca ante públicos diversos.",C:"Falta consolidar presupuestos y resultados recientes."},
+ p:[[1,"Vistas e interacciones de la transmisión en vivo de SISE Fashion 2026.","La categoría evalúa visibilidad e influencia; el alcance en cifras es lo que la demuestra.","DIS","P"],
+    [1,"Resultados de la Cumbre de Negocios del 25 de noviembre: asistentes, organizaciones, equipos y ganadores de la hackathon, y satisfacción.","Muestra la capacidad de la marca de convocar a la industria y al Estado.","GN","P"],
+    [1,"Monto ejecutado por iniciativa, para calcular el costo por asistente y por episodio.","Muestra la eficiencia de la estrategia frente a la publicidad pagada.","ESC","C"],
+    [0,"Reproducciones del medio propio y relación de coberturas externas con enlace, incluido el primer episodio de Sin Floro Emprendedor.","Evidencia que el jurado puede verificar externamente.","PUB"]]},
+{c:"C2",cat:"Investigación Interdisciplinaria, Convergente e Integrada",n:"Proyectos Intercarreras SISE",full:"Proyectos Intercarreras SISE: equipos de varias carreras que resuelven retos reales de la industria",
+ proj:"Proyectos Intercarreras: HealthTech Challenge + otros",area:"IETD · Escuelas de Salud, TI, Gestión, Banca y Publicidad",ch:"Innovación Educativa y Transformación Digital",
+ link:SP+"w:/s/direccionacademicasise/IQDxsPKVHI9VTYU4ThJOuR4sAfQZxn-62af0rBEgTKl0kV4?e=QnoDTv",
+ th:["Integración de disciplinas para generar conocimiento nuevo","Convergencia entre tecnología, ciencia y humanidades","Equipos interdisciplinarios que resuelven problemas reales","Cultura institucional de convergencia"],
+ s:[2,2,2,2,2],
+ r:"Proyectos Intercarreras SISE reúne a estudiantes de varias carreras para resolver juntos un problema real planteado por una empresa. Siguen un método común en el que cada disciplina aporta un rol y la solución solo está completa cuando integra todos los aportes. El caso desarrollado es el HealthTech Challenge con MEDEX, una startup de software para farmacias, donde salud, tecnología, gestión, banca y publicidad diseñaron soluciones juntas.",
+ resp:[["Convergencia","Equipos de cinco disciplinas con un rol definido para cada una."],["Problemas reales","Reto planteado por una startup del sector salud, evaluado por impacto en el paciente y factibilidad técnica."],["Resultado","94% afirma que trabajar con otras carreras hizo la solución más completa; 1.er lugar en la Copa SEF 2026 frente a 11 delegaciones."]],
+ w:{I:"Equipos intercarreras con roles definidos; poco común en la educación técnica peruana.",M:"Una edición desarrollada; los otros tres proyectos no tienen fecha ni aliado.",P:"Hay resultados de encuesta y MVP, pero falta identificar al ganador y validar una cifra.",E:"La categoría habla de investigación; el caso es un reto de innovación y encaja de forma parcial.",C:"Faltan datos del jurado y del MVP ganador."},
+ p:[[1,"Componente de indagación: cómo cada equipo levantó evidencia del problema (usuarios, datos, validación) y qué aprendizaje quedó documentado.","La categoría evalúa investigación; mostrar el método de indagación acerca el caso a lo que mira el jurado.","ESC","E"],
+    [1,"Fecha, aliado y reto de Hospitality Experience, El Gran Reto y ABC Finanzas para Creativos.","Demuestra que el método se repite y no es un evento aislado.","ESC","M"],
+    [1,"MVP ganador, su puntaje con la rúbrica, el problema de salud que resolvía y la composición del jurado.","WURI lo pregunta de forma directa.","EMP","C"],
+    [0,"Confirmar que la Copa SEF corresponde a la hackatón de educación financiera de la SBS y enlazar la nota oficial.","Validación externa verificable.","BAN"]]},
+{c:"C3",cat:"Innovación Curricular para el Futuro",n:"SISE Curriculum Lab",full:"SISE Curriculum Lab: rediseño curricular 2027 desde la evidencia del aula",
+ proj:"SISE Curriculum Lab: rediseño curricular 2027 desde la evidencia del aula hacia el futuro del trabajo",area:"Dirección Académica – Gestión Curricular",ch:"Evelyn Sosa",
+ link:SP+"w:/s/direccionacademicasise/IQBpfshOKvicT5e6DnG_imcCATZ09X-Nj7rIlAmc_aikyWg?e=nZS2nM",
+ th:["Competencias para el futuro: creatividad, IA y sostenibilidad (ESG)","Itinerarios flexibles: módulos y microcredenciales","Colaboración con la industria","Planes alineados al mercado laboral"],
+ s:[2,2,1,3,2],
+ r:"SISE Curriculum Lab convierte la innovación curricular en una capacidad permanente: observa lo que ocurre en el aula, cocrea con la industria, rediseña y transforma. El rediseño 2027 lleva a los 20 programas a una arquitectura común, con un componente compartido entre carreras, competencias para la empleabilidad, prácticas preprofesionales protegidas y más inteligencia artificial en los planes.",
+ resp:[["Fluidez en IA","Las unidades didácticas con IA pasaron de 12% a 25% en 5 escuelas; Salud incorpora telesalud, IA en salud y datos."],["Estructura modular","Arquitectura común de 36 unidades didácticas, 120 créditos y tres módulos formativos con 384 horas de prácticas."],["Basado en evidencia","Las prioridades salen de una línea base de 21 sesiones observadas en aula."]],
+ w:{I:"Rediseño basado en evidencia de aula, con IA en los planes; poco común.",M:"Planes diseñados; el trámite ante el MINEDU y la implementación 2027 están pendientes.",P:"Aún no hay estudiantes formados con los nuevos planes.",E:"Reforma curricular orientada al futuro del trabajo y a la IA, como pide la categoría.",C:"Faltan las actas de los comités consultivos."},
+ p:[[1,"Comités consultivos: empresas o expertos, sector, aporte y el cambio concreto que produjeron en el plan, con actas.","La categoría pide colaboración con la industria; es la prueba de que el currículo responde al mercado laboral.","GC","P"],
+    [1,"Estado del trámite ante el MINEDU y cargo de envío del expediente.","Demuestra que el rediseño está en ejecución y no solo diseñado.","GC","C"],
+    [0,"Microcredenciales o certificaciones modulares previstas en los nuevos planes, si existen.","La categoría menciona expresamente itinerarios modulares y microcredenciales.","GC"],
+    [0,"Competencias de sostenibilidad o ESG incorporadas en los planes.","La categoría menciona la alfabetización ESG.","GC"]]},
+{c:"C4",cat:"Transformación de la Enseñanza y el Aprendizaje con IA",n:"Tutor Virtual IA",full:"Tutor Virtual IA para Estudiantes: del piloto a un modelo institucional de tutoría con IA",
+ proj:"Tutor Virtual IA para Estudiantes",area:"Innovación Educativa y Transformación Digital",ch:"Krizia Baylon · Mauricio Méndez",
+ link:SP+"w:/s/direccionacademicasise/IQBdccagRTfxRJNwAai1Rx93AZincpBetq6rnE7GmaTnwvk?e=XhRdts",
+ th:["Tutores de IA para mejorar la enseñanza y el aprendizaje","Aprendizaje personalizado y basado en datos","Nuevos roles del docente y del estudiante","Preparación institucional para el cambio con IA"],
+ s:[2,3,2,3,1],
+ r:"El Tutor Virtual IA acompaña al estudiante 24/7 dentro de su aula virtual de Canvas, con explicaciones, ejercicios, preparación para evaluaciones y resúmenes basados en los contenidos de su propio curso. Se complementa con simuladores en los que el estudiante practica situaciones laborales y recibe retroalimentación inmediata. Pasó de un curso piloto a los cursos transversales de la institución.",
+ resp:[["Escala","De 1 curso piloto a 3,306 estudiantes en 2 cursos transversales en agosto y 25 cursos en noviembre."],["Aprendizaje personalizado","La función más usada es resolver ejercicios (686 usos en el último corte), seguida de preparar exámenes."],["Valoración","79.6% lo considera útil o muy útil y 70.3% percibe que comprende mejor."]],
+ w:{I:"Los tutores con IA se difunden; el diferencial es la integración al sílabo y los simuladores.",M:"Escalado del piloto a cursos transversales.",P:"Uso y percepción medidos, sin efecto aún en aprobación ni retención.",E:"Tutoría con IA y aprendizaje personalizado, el núcleo de la categoría.",C:"Hay cifras por aclarar y reportes no entregados."},
+ p:[[1,"Efecto en el aprendizaje: aprobación, notas y retención en secciones con tutor y sin tutor.","La categoría evalúa la transformación del aprendizaje; el uso por sí solo no prueba mejora.","IETD","P"],
+    [1,"Aclarar por qué los usuarios activos (560) superan a los matriculados (511) y entregar el reporte de uso de Metabase.","Es una inconsistencia que el jurado puede detectar.","TI","C"],
+    [0,"Cómo cambió el rol del docente con el tutor (por ejemplo, uso de los reportes para orientar a sus estudiantes).","La categoría pide mostrar cómo se redefinen los roles de docentes y estudiantes.","IETD"],
+    [0,"Capturas del tutor en Canvas y un video corto de un simulador en uso.","El jurado no tiene acceso a la plataforma.","IETD"]]}
+];
+
+
+/* Áreas y responsables según cada ficha: [área (clave), responsable, rol en el caso] */
+const TEAM={
+ A1:[["RET","Rocío Castellares, Jefa de Retención y Experiencia del Servicio Educativo","Seguimiento a estudiantes con inasistencias o bajo desempeño y reincorporación"],["CD","Guillermo Abadie, Analista de Calidad Digital","Dashboards y automatización del flujo de alertas de Te Esperamos en Clase"],["BIE","Marco Chuquizuta, Responsable de Bienestar Estudiantil, con el equipo de psicólogos","Wiñay Together: diagnóstico, consejería, talleres, salud y Beca Solidaridad"],["ALU","Rocío Sánchez, Jefa de Investigación, Innovación y Comunidad Alumni","Red Alumni y talleres de actualización para egresados"],["EMP","Wendy Castillo, Responsable de Empleabilidad","Bolsa de trabajo, Despega SISE, Open Day, convenios y reclutamientos"]],
+ A2:[["EHAC","Juneth Valverde Gómez, Directora de la Escuela de Hotelería y Arte Culinario","Alianza con el Grupo IXO, coordinación institucional y seguimiento de las pasantías"],["EHAC","José Luis Prietto Medina, Coordinador de EFSRT de la Escuela","Convocatoria, evaluación y selección de los postulantes"]],
+ A3:[["IETD","Leoncio Orellana, Jefe de Innovación Educativa y Transformación Digital","Lidera el proyecto: diseño del modelo, alianza con los gerentes y análisis de resultados"],["IETD","Mauricio Méndez, Responsable de Educación Virtual","Implementación de la experiencia virtual y recursos digitales"],["IETD","Krizia Baylon y Martín Rengifo, Diseñadores Instruccionales","Diseño de sesiones, retos, llaves gamificadas y recursos"]],
+ A4:[["EMP","Luis Abel Torres Navarro, Responsable de Emprendimiento","Lidera los retos Think Up y Top Mentor; capacitador principal de los mentores"],["EMP","Docentes mentores (20 en los retos 2026)","Acompañan a los equipos de estudiantes en cada reto"]],
+ A5:[["SAL","Geraldine Guzmán Castillo, Jefa de la Escuela de Salud","Lidera la propuesta: EFSRT, brigada, campañas y navegación"],["SAL","Brigada SISE Salud y 2 coordinadoras","Movilización a campañas y seguimiento de personas derivadas"]],
+ A8:[["GN","Veruska Mori, Jefa de la Escuela de Gestión y Negocios, con coordinadores y responsable de EFSRT","Formato intensivo: diseña cada edición con el aliado y asigna equipos y docentes mentores"],["EMP","Jefatura de Empleabilidad, Emprendimiento y Responsabilidad Social, con Bruno Mansilla","Mentoría larga y Crece Tu Negocio con los aliados"]],
+ B1:[["GG","Luis Melgarejo Suárez, Gerente General","Formula la visión, define los pilares, prioriza el portafolio y conduce la gestión por datos"]],
+ B2:[["GN","Veruska Mori, Jefa de la Escuela de Gestión y Negocios","Club de Consumo Masivo y Retail y red de Líderes Pioneros"],["ETI","Juan Manuel Paredes, Jefe de la Escuela de Tecnologías de la Información","Club Empresarial de Tecnología"],["EHAC","Juneth Valverde, Directora de la Escuela de Hotelería y Arte Culinario","Club de Gastronomía"],["SAL","Geraldine Guzmán, Jefa de la Escuela de Salud","Brigada SISE Salud"]],
+ B3:[["IETD","Leoncio Orellana, Jefe de Innovación Educativa y Transformación Digital","Dueño funcional de la solución"],["IETD","Mauricio Méndez, Responsable de Educación Virtual","Responsable de producto: agentes, casos de uso, criterios de éxito y piloto"],["TI","Equipo de TI del Grupo EducaD","Arquitectura, desarrollo, integraciones, seguridad y paso a producción"]],
+ B4:[["IETD","Leoncio Orellana, Jefe de Innovación Educativa y Transformación Digital","Lidera el ecosistema, la Hackatón e Innova SISE y coorganiza el Encuentro"],["IETD","Mauricio Méndez, Evelyn Sosa, Guillermo Abadie, Martín Rengifo y Krizia Baylon","Equipo de Innovación Educativa y Transformación Digital"]],
+ B6:[["SG","Kevin Chávez, Secretaría General","Portal de Trámites y Plataforma de Actas; grados, títulos y reportes al MINEDU"],["IETD","Mauricio Méndez, Responsable de Educación Virtual","Canvas LMS, AulaD, plantillas institucionales e integración del tutor IA"],["CD","Guillermo Abadie, Analista de Calidad Digital","Dashboards y flujos automatizados en Microsoft 365"],["GD","Silvia Sumari, Jefa de Gestión Docente","Plataforma de Incorporación Docente y onboarding en Canvas"],["IETD","Leoncio Orellana, Jefe de Innovación Educativa y Transformación Digital","Dirección del ecosistema; Product Owner de SISE en el Squad de Educación"],["TI","Equipo de TI del Grupo EducaD","Arquitectura, desarrollo, integraciones y seguridad"]],
+ B7:[["IETD","Mauricio Méndez, Responsable de Educación Virtual","Líder del PAC: planeamiento, autodiagnóstico, matrícula y medición"],["GD","Silvia Sumari, Jefa de Gestión Docente","Validación de necesidades, comunicación a docentes y certificación del PAC"],["PUB","Mirko Bayetto, Director Académico de la Escuela de Publicidad","Dirección de SISE TV y SISE Radio"],["EHAC","Juneth Valverde, Directora de la Escuela de Hotelería y Arte Culinario","Dirección de SISE Catering"]],
+ B8:[["DIS","Jacqueline Garaycochea Vega, Directora de la Escuela de Diseño","SISE Fashion 2026"],["PUB","Mirko Bayetto Vásquez, Director Académico de la Escuela de Publicidad","SISE Comunicarte (TV, radio y podcasts)"],["GN","Dirección de la Escuela de Gestión y Negocios","Cumbre de Negocios y Sin Floro Emprendedor"],["EHAC","Juneth Valverde, Directora de la Escuela de Hotelería y Arte Culinario","Reality «Escuela de Cocina», en preparación"]],
+ C2:[["ESC","Jefaturas de Salud, Tecnologías de la Información, Gestión, Banca y Publicidad","Organizan el reto con sus coordinadores y docentes mentores"],["EMP","Área de Empleabilidad y Emprendimiento","Coordinación del HealthTech Challenge con MEDEX"],["BAN","Stewart Aguinaga, Jefe de la Escuela de Banca y Finanzas","Hackatón de Educación Financiera de la SBS"]],
+ C3:[["GC","Rosalyn Montoya Fuchs, Jefa de Gestión Curricular, con David Paucar y Priscila Diaz","Diagnóstico, Modelo Educativo EDUCA+ SISE, validación de mallas y expedientes"],["ESC","Jefes de las 7 escuelas académicas","Rediseño de los programas de cada escuela y planes de EFSRT"],["IETD","Innovación Educativa y Transformación Digital","Distribución sincrónica y asincrónica, y diseño curricular asistido con IA"]],
+ C4:[["IETD","Leoncio Orellana, Jefe de Innovación Educativa y Transformación Digital","Dirige el proyecto y su escalamiento"],["IETD","Mauricio Méndez, Responsable de Educación Virtual","Implementación técnica y despliegue del tutor en Canvas"],["IETD","Evelyn Sosa, Responsable de Experiencias de Aprendizaje","Calidad pedagógica, validación y análisis de resultados"],["TI","Equipo de TI del Grupo EducaD","Configuración del tutor, integración con Canvas y analítica de uso"]]
+};
+const AREACOL={SAL:"#00B2A9",GN:"#009860",BAN:"#0075B0",ETI:"#5BC6E8",EHAC:"#EA2839",DIS:"#F9E11E",PUB:"#F9E11E"};
+const areaCol=k=>AREACOL[k]||"#231F20";
+const respOf=(c,k)=>{const t=(TEAM[c.c]||[]).filter(x=>x[0]===k);return t.length?t[0][1].replace(/, (Jefa|Jefe|Directora|Director|Responsable|Analista|Coordinador|Gerente|Diseñadores)[\s\S]*$/,""):""};
+
+/* Ajustes de áreas y responsables (revisión de Leo) */
+AREAS.CT="Cursos Transversales";
+TEAM.A3.push(["CT","Gina Poggi, Directora de Cursos Transversales","Dirección de los cursos transversales en los que se implementa Misión SISE"]);
+TEAM.A8=[TEAM.A8[0],["EMP","Bruno Mansilla, Practicante de Responsabilidad Social","Mentoría larga y Crece Tu Negocio con los aliados"],["EMP","Danuska Mendoza, Asistente de Empleabilidad y Emprendimiento","Equipo del Área de Empleabilidad y Emprendimiento"]];
+TEAM.B1.push(["GG","Eduardo Niels Silva Barros, Analista de Desarrollo de Negocios","Equipo de la Gerencia General"]);
+TEAM.C2=[["ETI","Juan Manuel Paredes, Jefe de la Escuela de Tecnologías de la Información","Organiza los retos intercarreras con coordinadores y docentes mentores"],["SAL","Geraldine Guzmán, Jefa de la Escuela de Salud","Participación de la Escuela de Salud en el HealthTech Challenge"],["EMP","Luis Abel Torres, Responsable de Emprendimiento","Coordinación del HealthTech Challenge con MEDEX"]];
+TEAM.C3=TEAM.C3.filter(x=>x[0]!=="IETD");
+AREAS.ESCU="Escuelas académicas";TEAM.C3.forEach(x=>{if(x[0]==="ESC")x[0]="ESCU"});
+TEAM.C4.splice(3,0,["IETD","Krizia Baylon, Diseñadora Instruccional","Diseño de experiencias de aprendizaje con IA, simuladores y análisis de uso"]);
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  const P=(code,pre)=>{const x=C[code].p.find(q=>q[1].startsWith(pre));if(!x)throw new Error(code+" "+pre);return x};
+  const set=(code,pre,area,resp)=>{const x=P(code,pre);if(area)x[3]=area;if(resp)x[5]=resp};
+  set("A3","Avance de la tercera fase",null,"Krizia Baylon");
+  // B2
+  const g=P("B2","Organización y líderes");g[1]="Organización y líderes del Club de Gastronomía: cómo se organiza, quiénes lo lideran y qué decisiones toman.";g[3]="EHAC";
+  C.B2.p.splice(C.B2.p.indexOf(g)+1,0,[1,"Organización y líderes de la Brigada SISE Salud: quiénes lideran a los brigadistas y qué decisiones toman.","Completa el modelo de cuatro escuelas que presenta el caso.","SAL","C"]);
+  set("B2","Año de origen de cada club",["GN","ETI","EHAC","SAL"]);
+  // B3: todas las actividades con Mauricio Méndez
+  C.B3.p.forEach(x=>{x[3]="IETD";x[5]="Mauricio Méndez"});
+  // B4
+  set("B4","Resultados del VII Encuentro",null,"Martín Rengifo");
+  set("B4","Resultados de las encuestas",null,"Martín Rengifo");
+  set("B4","Plan de implementación",null,"Guillermo Abadie");
+  // B7 y B8: sin "todas las áreas"
+  set("B7","Ahorro anual por frente",["IETD","PUB","EHAC"]);
+  set("B8","Monto ejecutado por iniciativa",["DIS","PUB","GN","EHAC"]);
+  // C2
+  set("C2","Componente de indagación","ETI","Juan Manuel Paredes");
+  set("C2","Fecha, aliado y reto","ETI","Juan Manuel Paredes");
+  set("C2","MVP ganador","EMP","Luis Abel Torres");
+  set("C2","Confirmar que la Copa SEF","ETI","Juan Manuel Paredes");
+  // C4
+  set("C4","Efecto en el aprendizaje","IETD","Krizia Baylon");
+  set("C4","Aclarar por qué","IETD","Krizia Baylon");
+  set("C4","Cómo cambió el rol","IETD","Krizia Baylon");
+  set("C4","Capturas del tutor","IETD","Mauricio Méndez");
+})();
+
+/* Ruta al 100%: qué le faltaría a cada caso después de cerrar sus pendientes (próximo paso 2027) */
+const R100={
+ A1:{I:"Convertir la ruta en un modelo predictivo: usar los datos de alertas, consejería y empleabilidad para anticipar el riesgo de deserción de cada estudiante y presentarlo como modelo replicable.",C:"Completar recursos y presupuesto por área, y testimonios con nombre real en cada etapa de la ruta."},
+ A2:{I:"Pasar de la movilidad saliente a un intercambio de doble vía: recibir estudiantes o chefs del extranjero, sumar una institución educativa aliada y abrir la experiencia a Administración de Hoteles y Restaurantes.",P:"Medir las competencias de cada pasante antes y después de la pasantía, y su inserción laboral a los seis meses."},
+ A3:{I:"Escalar Misión SISE como modelo institucional (Laboratorio de Gamificación) con casos de más industrias y resultados comparados entre escuelas, para posicionarlo como referente regional."},
+ A4:{I:"Crear un fondo semilla o un vínculo con una incubadora o aceleradora para que los proyectos ganadores se conviertan en emprendimientos reales.",C:"Documentar cada edición desde el inicio: equipos, ganadores, fotos y testimonios."},
+ A5:{I:"Formalizar un sistema institucional de respuesta ante emergencias climáticas, con mapa de riesgos por sede, simulacros periódicos y navegación medida en cada campaña.",C:"Completar presupuesto, convenios vigentes con establecimientos de salud y validación externa de los aliados."},
+ A8:{I:"Medir el impacto en los negocios a tres y seis meses (ventas, formalización y empleo) e incorporar un componente ambiental en la asesoría."},
+ B1:{I:"Publicar la visión con su tablero de seguimiento para toda la comunidad y llevar el modelo de gestión por datos a otras instituciones del Grupo EducaD o de la red AIGEN.",C:"Reunir plan estratégico, cronología de la gestión y testimonios en un solo expediente."},
+ B2:{I:"Crear un consejo estudiantil de clubes con voz en decisiones institucionales y un presupuesto que gestionen los propios estudiantes.",M:"Que los cuatro clubes operen con el mismo calendario, plan anual y actas.",P:"Medir cada año participación, competencias de liderazgo y conversión a prácticas o empleo por club."},
+ B3:{M:"Cerrar el piloto y pasar a producción en todas las escuelas, con publicación directa en Canvas.",P:"Reportar cada trimestre horas ahorradas, productos publicados y satisfacción, y comparar el desempeño estudiantil en los cursos producidos con la Fábrica."},
+ B4:{I:"Asegurar el escalamiento de los proyectos diseñados en la Hackatón a más cursos y escuelas, con seguimiento de su implementación y resultados en el aula. Además, desarrollar un congreso de transformación educativa enfocado solo en escuelas de educación superior técnica, que convoque a instituciones pares del país y de la región y posicione a la Escuela de Educación Superior SISE como referente del sector.",C:"Documentar en la web de Innova SISE todas las innovaciones, cifras y evidencias (las ediciones del Encuentro, los proyectos de la Hackatón y su implementación en el aula) para dar a conocer las mejoras y seguir invitando a la comunidad a impulsar la innovación."},
+ B6:{I:"Diferenciar el ecosistema con servicios inteligentes integrados entre plataformas (alertas, asistentes y analítica predictiva) y un único tablero de indicadores por plataforma.",C:"Completar los indicadores de cada plataforma con línea base y meta."},
+ B7:{I:"Llevar el modelo a un catálogo de servicios internos con precios de referencia y extenderlo a otros frentes, como diseño o tecnología.",M:"Reactivar SISE Catering de forma estable y cerrar un ciclo completo del PAC con su medición."},
+ B8:{I:"Integrar las iniciativas en un calendario anual de marca con métricas comunes (alcance, menciones y postulantes captados) y lanzar el reality como formato propio."},
+ C2:{I:"Convertir los retos en proyectos de investigación aplicada con docentes, con pregunta, método y resultados publicados.",P:"Medir la implementación de las soluciones en la empresa aliada y el aprendizaje de los estudiantes por disciplina."},
+ C3:{I:"Incorporar microcredenciales y rutas modulares en los planes, con certificaciones de la industria.",M:"Implementar los planes 2027 con la primera cohorte y su seguimiento.",P:"Medir los resultados de la primera cohorte: aprobación, empleabilidad y satisfacción de los empleadores."},
+ C4:{I:"Personalizar el tutor por perfil de estudiante (alertas tempranas y rutas adaptativas) y medir su efecto con diseño experimental en más cursos.",C:"Completar metas 2027, reportes de uso y evidencias visuales."}
+};
+
+/* Feedback de Dirección Académica (23-nov): banco de proyectos para WURI 2028 y otros concursos */
+const BANCO={
+ A4:{fb:"Está en etapa temprana: no hay resultados de cómo están los proyectos elegidos ni de qué pasa con ellos después. Se analizará integrarlo al Ecosistema de Cultura e Innovación (B4).",
+     need:["Seguimiento de los proyectos elegidos a 6 y 12 meses: continuidad, implementación con la empresa o financiamiento.","Al menos una historia de éxito documentada con nombre real.","Registro completo de cada edición: estudiantes, equipos, proyectos y ganadores."],
+     when:"Mientras tanto, Top Mentor se evalúa como componente de B4 en WURI 2027.",cont:["WURI 2028 · A4 Cultura y Ecosistema Emprendedor (o C7 si surgen emprendimientos reales)","Premio Creatividad Empresarial (UPC)","Edulink Awards"]},
+ A5:{fb:"No hay sostenibilidad en el tiempo y no se puede medir el impacto: hoy son acciones puntuales, no una capacidad permanente.",
+     need:["Programa permanente con calendario anual de campañas y presupuesto asignado.","Protocolo de activación firmado con aliados (municipalidad y red de salud).","Medición del acceso efectivo: personas derivadas que llegaron al servicio, en cada campaña."],
+     when:"Con al menos un año de operación continua y medición.",cont:["WURI 2028 · A5 Gestión de Crisis o A8 ODS y ESG","Concursos de responsabilidad social universitaria (por identificar)"]},
+ B2:{fb:"Falta accionar, datos y evidencias: los clubes existen, pero aún no muestran actividades lideradas por estudiantes ni resultados medidos.",
+     need:["Los cuatro clubes operando con plan anual, actas y actividades propuestas y ejecutadas por estudiantes.","Indicadores homogéneos por club: participantes, actividades, empresas vinculadas y competencias de liderazgo.","Evidencias del año: fotos, publicaciones y testimonios con autorización."],
+     when:"Tras un año académico completo de operación de los cuatro clubes.",cont:["WURI 2028 · B2 Gestión Basada en el Empoderamiento","Edulink Awards"]},
+ C2:{fb:"Quizás no va por falta de datos y evidencias: solo una edición está documentada.",
+     need:["Registro de cada reto: equipos, carreras, MVP, rúbrica y ganadores.","Al menos dos o tres ediciones documentadas con aliados distintos.","Seguimiento de la implementación de alguna solución con la empresa aliada."],
+     when:"Tras dos o tres ediciones documentadas en 2027.",cont:["WURI 2028 · C2 Investigación Interdisciplinaria","QS Reimagine Education Awards"]},
+ C3:{fb:"Falta mostrar cómo se ha hecho y cuál es la diferencia que genera. La innovación está en el Observatorio Curricular, que cruza SIGCA, las tendencias del mercado laboral y lo que pasa en el aula virtual para retroalimentar al docente y volver a medir; eso aún no está demostrado con datos.",
+     need:["Indicadores del Observatorio Curricular con datos reales: cumplimiento de las etapas metodológicas de SIGCA, aplicación de la metodología y cumplimiento del sílabo por curso.","Un ciclo completo documentado: diagnóstico, plan de trabajo con docentes, retroalimentación por curso y sesión, y segunda medición en el mismo curso.","Avance del proyecto Mochila de microcredenciales en SISE Lab y resultados de la primera cohorte con los planes 2027."],
+     when:"Proyección 2027: con al menos un ciclo de medición y re-medición y los planes 2027 en implementación.",cont:["WURI 2028 · C3 Innovación Curricular para el Futuro","QS Reimagine Education Awards","Edulink Awards"]}
+};
+
+BANCO.A4.fbd=["Está en etapa temprana.","No hay resultados de cómo están los proyectos elegidos.","No se sabe qué pasa con los proyectos después del reto.","Recomendación: analizar su integración al Ecosistema de Cultura e Innovación (B4)."];
+BANCO.A5.fbd=["No responde a la sostenibilidad: las acciones no se mantienen en el tiempo.","Con los datos actuales no se puede medir el impacto."];
+BANCO.B2.fbd=["Falta accionar: los clubes aún no muestran actividades lideradas y ejecutadas por los estudiantes.","Faltan datos y evidencias para sustentar el caso."];
+BANCO.C2.fbd=["Quizás no va por falta de datos y evidencias que sustenten el caso."];
+BANCO.C3.fbd=["La innovación está en el proceso que agiliza los cambios curriculares (análisis previo y benchmark), dentro del cual funciona el Observatorio Curricular.","El observatorio recoge tendencias pedagógicas; la normativa aún no está incluida.","Conecta la tendencia del mercado laboral con el enfoque educativo, algo que no cubre un análisis de pertinencia.","Datos del observatorio: SIGCA (etapas metodológicas), tendencias y lo que pasa en el aula virtual: si se cumple, si se usa la metodología y si se cumplen las etapas del sílabo.","Debe mostrar la unión entre SIGCA y el impacto de esa metodología, y las acciones que se toman después.","SISE Lab (proyecto Mochila de microcredenciales) se mira con SIGCA y con su desenlace, cruzando otros indicadores como el perfil docente y Canvas.","Prioriza desde lo académico (si la metodología es la que corresponde) y desde el docente (qué hace y qué no, y si se asocia a su perfil); con eso se arma un plan de trabajo con los docentes y se vuelve a medir.","La idea central: información que mejora el aula, con el mismo profesor, curso y sesión, y retroalimentación al profesor para que mejore."];
+/* Feedback de Gerencia General (26-nov): postulan 9 casos; el resto queda independiente para 2028 */
+delete BANCO.B2; delete BANCO.C2;
+BANCO.C3.src="Dirección Académica";
+BANCO.A4.src=BANCO.A5.src="Dirección Académica";
+BANCO.A1={src:"Dirección Académica y Gerencia General",fb:"La Dirección Académica señaló que su postulación dependía de cómo contrasten sus resultados, y la Gerencia General no lo incluye entre los 9 casos que postulan en 2027.",
+  fbd:["Dirección Académica: va a depender de cómo contrasten los resultados.","Gerencia General: no forma parte de los 9 casos que postulan en 2027."],
+  need:["Tasa de deserción 2025 frente a 2026 y abandono en primer ciclo, con la misma fuente.","Te Esperamos en Clase operando con estudiantes reales, con su embudo completo: alertas, contactos, derivaciones y retornos verificados.","Al menos un ciclo académico completo de datos después de la implementación."],
+  when:"Tras el cierre del ciclo 2027-1, con datos comparables.",cont:["WURI 2028 · A1 Apoyo y Compromiso Estudiantil","QS Reimagine Education Awards (si los resultados son contundentes)","Edulink Awards"],
+  integ:[["B6","Alertas automatizadas de Te Esperamos en Clase y carga automática de egresados, como servicios al estudiante sobre la plataforma."]]};
+BANCO.A8={src:"Gerencia General",fb:"Gerencia General lo retiró de la postulación 2027 porque tiene un enfoque más filantrópico y porque la participación de los estudiantes se da a través de sus prácticas preprofesionales (EFSRT).",
+  fbd:["Tiene un enfoque más filantrópico que de innovación educativa.","Los estudiantes participan a través de sus EFSRT, no como una iniciativa propia.","Su aporte se integra a B2 (estudiantes líderes) y a B8 (visibilidad de la marca)."],
+  need:["Presentarlo como innovación educativa: qué aprende el estudiante y cómo se evalúa, más allá del servicio.","Seguimiento del impacto en los negocios a 3 y 6 meses: ventas, formalización y empleo.","Distinguir la participación voluntaria de la que se da por EFSRT."],
+  when:"Con el seguimiento de impacto de las ediciones 2027.",cont:["WURI 2028 · A8 Respuestas basadas en los ODS y ESG","Premio Creatividad Empresarial (UPC)"],
+  integ:[["B2","Equipos de estudiantes de varias carreras que asesoran a emprendedores: 98 estudiantes y 119 emprendedores y MYPES con 6 aliados."],["B8","Ferias y ediciones con municipalidades (Santiago de Surco, Feria Lima Go) como presencia de la marca en la comunidad."]]};
+BANCO.B1={src:"Gerencia General",fb:"Gerencia General no lo incluye en la postulación 2027.",
+  fbd:["No forma parte de los 9 casos que postulan en 2027.","El caso necesita la visión del Gerente General en sus propias palabras, que aún no se ha formulado."],
+  need:["Enunciado de visión 2027–2030 del Gerente General, con prioridades y metas.","Testimonios de directivos, docentes o aliados sobre su liderazgo.","Indicadores de gestión con fuente: matrícula, conversión, deserción y satisfacción."],
+  when:"Cuando se formule y comunique la visión del Gerente General.",cont:["WURI 2028 · B1 Liderazgo Visionario"],integ:[]};
+BANCO.B3={src:"Gerencia General",fb:"Gerencia General no lo incluye como caso propio en 2027: la Fábrica de Contenidos IA se integra al Tutor Virtual IA (C4) como el lado del diseño docente.",
+  fbd:["No forma parte de los 9 casos que postulan en 2027.","Se integra a C4 bajo la lógica: el docente diseña con IA y el estudiante aprende con IA."],
+  need:["Cerrar el piloto y pasar a producción, con publicación directa en Canvas.","Tiempos de producción antes y después, registrados en Jira.","Satisfacción de diseñadores y docentes, y productos publicados."],
+  when:"Con el piloto cerrado y un ciclo de producción medido.",cont:["WURI 2028 · B3 Transformación Digital e IA","QS Reimagine Education Awards"],
+  integ:[["C4","Fábrica de Contenidos IA: siete agentes producen los contenidos del curso con aprobación humana; es el lado del diseño docente del tutor."]]};
+BANCO.A4.integ=[["C2","Retos Think Up resueltos por equipos de varias carreras."],["B4","Top Mentor: 105 docentes formados como mentores, con 94% de satisfacción."]];
+BANCO.A4.fbd.push("Gerencia General: no forma parte de los 9 casos que postulan en 2027.");
+BANCO.A4.when="Mientras tanto, sus retos con equipos de varias carreras alimentan C2 y Top Mentor alimenta B4.";
+BANCO.A5.integ=[["B2","Brigada SISE Salud como liderazgo estudiantil en acción: 28 estudiantes movilizados y seguimiento de las personas derivadas."],["B8","Campañas con la Municipalidad de Independencia y la DIRIS Lima Norte como presencia de la marca en la comunidad."]];
+BANCO.A5.fbd.push("Gerencia General: no forma parte de los 9 casos que postulan en 2027.");
+BANCO.C3.integ=[];
+
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  Object.keys(BANCO).forEach(k=>C[k].banco=BANCO[k]);
+  // C3 reformulado según el feedback
+  const c3=C.C3;
+  c3.full="SISE Curriculum Lab: observatorio curricular que convierte los datos del aula en mejoras de la enseñanza";
+  c3.r="SISE Curriculum Lab es el proceso con el que la Escuela de Educación Superior SISE agiliza sus cambios curriculares. Parte de un análisis previo y un benchmark, y se apoya en un Observatorio Curricular que cruza las tendencias del mercado laboral y las tendencias pedagógicas con lo que ocurre en el aula virtual. El observatorio toma de SIGCA los datos de las etapas metodológicas y verifica si cada curso aplica la metodología y cumple las etapas del sílabo. Con esa información prioriza desde el lado académico (si la metodología es la que corresponde) y desde el lado docente (qué hace y qué no, y cómo se relaciona con el perfil docente), arma un plan de trabajo con los docentes, retroalimenta al profesor por curso y sesión, y vuelve a medir. SISE Lab y el proyecto Mochila de microcredenciales completan el ciclo.";
+  c3.resp=[["Observatorio Curricular","Cruza datos de SIGCA (etapas metodológicas), tendencias pedagógicas y del mercado laboral, y lo que pasa en las aulas virtuales de Canvas."],["Del dato a la mejora en el aula","Prioriza acciones académicas y docentes, arma un plan de trabajo con cada docente y vuelve a medir en el mismo curso y sesión."],["Más allá de la pertinencia","Conecta la tendencia del mercado laboral con el enfoque educativo, no solo con la oferta de programas."],["Rediseño 2027","Las unidades con IA pasaron de 12% a 25% en 5 escuelas, con una arquitectura común de 36 unidades y 120 créditos."]];
+  c3.w={I:"El cruce entre SIGCA, aula virtual, perfil docente y mercado laboral, con retroalimentación por sesión, es poco común; falta mostrarlo con datos.",M:"El observatorio y el rediseño están en marcha; falta evidencia de un ciclo completo de medir, mejorar y volver a medir.",P:"Aún no hay resultados de antes y después en el aula ni de la primera cohorte con los nuevos planes.",E:"Reforma curricular basada en datos y orientada al futuro del trabajo, como pide la categoría.",C:"La ficha describe el rediseño, pero no el observatorio ni sus indicadores."};
+  c3.p=[[1,"Indicadores del Observatorio Curricular: cumplimiento de las etapas metodológicas de SIGCA por curso, porcentaje de sesiones que aplican la metodología y cumplimiento de las etapas del sílabo.","Son el núcleo de la innovación: muestran qué mide el observatorio y con qué datos.","GC","P"],
+        [1,"Un ciclo completo documentado: diagnóstico del observatorio, plan de trabajo con docentes, retroalimentación por curso y sesión, y segunda medición en el mismo curso.","Demuestra que el dato se convierte en mejora en el aula; es lo que diferencia el caso de un análisis de pertinencia.","GC","M"],
+        [1,"Proceso para agilizar los cambios curriculares (análisis previo y benchmark) y su diferencia frente al proceso anterior, con tiempos.","El jurado necesita ver qué cambió y cuánto más rápido es.","GC","C"],
+        [0,"Avance del proyecto Mochila de microcredenciales en SISE Lab: microcredenciales diseñadas, cursos y estudiantes alcanzados.","La categoría menciona expresamente microcredenciales e itinerarios modulares.","GC"],
+        [0,"Cruce con el perfil docente y Canvas: qué indicadores se usan y cómo orientan la formación de cada docente.","Muestra cómo el observatorio llega al docente.","GC"],
+        [0,"Estado del trámite ante el MINEDU de los planes 2027.","Demuestra que el rediseño está en ejecución.","GC"]];
+  R100.C3={I:"Convertir el observatorio en un tablero institucional que cruce SIGCA, Canvas y perfil docente en tiempo real, incorporar el seguimiento de la normativa (que hoy no está) y presentar el modelo como referente para escuelas técnicas.",P:"Medir el efecto del ciclo de retroalimentación en el aprendizaje y en la primera cohorte de los planes 2027: aprobación, empleabilidad y satisfacción de empleadores."};
+  // B4: analizar integrar Think Up / Top Mentor
+  TEAM.B4.push(["EMP","Luis Abel Torres Navarro, Responsable de Emprendimiento","Think Up SISE y Top Mentor (integración por analizar)"]);
+  C.B4.p.push([0,"Analizar la integración de Think Up SISE y Top Mentor al ecosistema: 105 docentes formados como mentores, con 94% de satisfacción.","Recomendación de Dirección Académica; suma un componente de mentoría docente con resultados ya medidos.","EMP"]);
+})();
+/* Integraciones en los 9 casos que postulan (26-nov) */
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  const rm=(c,pre)=>{c.p=c.p.filter(x=>!x[1].startsWith(pre))};
+  // C2 Intercarreras ← Think Up
+  const c2=C.C2; c2.integ=[["A4","Retos Think Up resueltos por equipos de varias carreras"]];
+  c2.r+=" A este método se suman los retos Think Up que se resolvieron con equipos de varias carreras, planteados por aliados de tres sectores: un gobierno local, un operador logístico y una startup de salud.";
+  c2.resp.push(["Más ediciones","Los retos Think Up con equipos de varias carreras suman aliados de tres sectores en 2026."]);
+  c2.p=[[1,"Diagnóstico de la competencia de trabajo interdisciplinario: rúbrica aplicada antes y después del reto, con resultados por carrera.","Demuestra el aprendizaje que genera el método; es la evidencia de impacto que hoy falta.","ETI","P","Juan Manuel Paredes"],
+        [1,"Componente de indagación: cómo cada equipo levantó evidencia del problema (entrevistas a usuarios, datos usados, pruebas del prototipo) y qué aprendizaje quedó documentado.","La categoría evalúa investigación; mostrar el método de indagación acerca el caso a lo que mira el jurado.","ETI","E","Juan Manuel Paredes"],
+        [1,"Retos Think Up resueltos con equipos de varias carreras: fecha, aliado, reto, carreras participantes, equipos y ganadores.","Suma ediciones documentadas, que era el principal vacío del caso.","EMP","M","Luis Abel Torres"],
+        [1,"Fecha, aliado y reto de Hospitality Experience, El Gran Reto y ABC Finanzas para Creativos.","Demuestra que el método se repite y no es un evento aislado.","ETI","M","Juan Manuel Paredes"],
+        [1,"MVP ganador del HealthTech Challenge, su puntaje con la rúbrica, el problema de salud que resolvía y la composición del jurado.","WURI lo pregunta de forma directa.","EMP","C","Luis Abel Torres"],
+        [0,"Lo que pasa en clase: sesiones del curso en las que se preparó el reto, entregables intermedios por carrera y bitácora del equipo.","Muestra que el reto está integrado a la formación y no es un evento aislado.","ETI",null,"Juan Manuel Paredes"],
+        [0,"Matriz de aportes por carrera: qué conocimiento aportó cada disciplina a la solución final.","Hace visible la convergencia de disciplinas que evalúa la categoría.","ETI",null,"Juan Manuel Paredes"],
+        [0,"Retroalimentación escrita del aliado sobre los MVP y si alguna solución se implementó.","Es la validación externa del valor de las soluciones.","EMP",null,"Luis Abel Torres"],
+        [0,"Confirmar que la Copa SEF corresponde a la hackatón de educación financiera de la SBS y enlazar la nota oficial.","Validación externa verificable.","ETI",null,"Juan Manuel Paredes"]];
+  // B4 ← Top Mentor
+  const b4=C.B4; b4.integ=[["A4","Top Mentor: formación de docentes como mentores"]];
+  b4.r+=" Se suma Top Mentor, que forma a los docentes como mentores de los equipos de estudiantes: 105 docentes capacitados en 2026, con 94% de satisfacción.";
+  b4.resp.push(["Mentoría docente","Top Mentor formó a 105 docentes como mentores (meta: 100) con 94% de satisfacción."]);
+  b4.s[2]=3; b4.w.P="Top Mentor aporta resultados medidos (105 docentes y 94% de satisfacción); falta mostrar el cambio en el aula.";
+  rm(b4,"Analizar la integración de Think Up");
+  const pl=b4.p.find(x=>x[1].startsWith("Plan de implementación"));pl[4]="C";
+  b4.p.splice(2,0,[1,"Resultados de Top Mentor 2.0: inscritos, docentes que completaron, certificados emitidos y mentores activos en 2026.","Sustentan las cifras de mentoría docente que ahora forman parte del caso.","EMP","C","Luis Abel Torres"]);
+  const te=TEAM.B4.find(x=>x[0]==="EMP"); if(te) te[2]="Top Mentor: formación de docentes como mentores";
+  // B2 ← Brigada (A5) y asesorías a emprendedores (A8)
+  const b2=C.B2; b2.integ=[["A5","Brigada SISE Salud en campañas comunitarias"],["A8","Equipos de varias carreras que asesoran a emprendedores"]];
+  b2.r+=" El liderazgo estudiantil se ve en acción en dos frentes: la Brigada SISE Salud, que moviliza a estudiantes en campañas comunitarias y hace seguimiento a las personas atendidas, y los equipos de estudiantes de varias carreras que asesoran a emprendedores y MYPES junto a aliados del territorio.";
+  b2.resp=b2.resp.filter(x=>x[0]!=="Responsabilidades reales");
+  b2.resp.push(["Liderazgo en acción: salud","28 estudiantes movilizados en una jornada con 348 atenciones; los brigadistas hacen seguimiento a las personas derivadas."],["Liderazgo en acción: emprendimiento","98 estudiantes de varias carreras asesoraron a 119 emprendedores y MYPES con 6 aliados en 2026."]);
+  b2.s=[2,3,2,2,2];
+  b2.w.M="Gestión y TI operan, y la Brigada y las asesorías a emprendedores muestran acciones ejecutadas por estudiantes.";
+  b2.w.P="Hay cifras de las acciones (brigada y asesorías), pero no de participación homogénea por club ni de competencias de liderazgo.";
+  b2.p.splice(1,0,[1,"Roles de liderazgo en la Brigada y en las asesorías a emprendedores: qué estudiantes coordinaron equipos y qué decidieron, distinguiendo la participación voluntaria de la que se da por EFSRT.","Gerencia General observó que en las asesorías el estudiante participa por sus EFSRT; mostrar quién lidera y decide convierte la acción en empoderamiento.",["GN","SAL"],"E"]);
+  b2.p.push([0,"Testimonios de estudiantes asesores y brigadistas, con autorización escrita.","Dan voz a los estudiantes que lideran, como valora la categoría.",["GN","SAL"]]);
+  TEAM.B2.push(["EMP","Bruno Mansilla, Practicante de Responsabilidad Social","Asesorías a emprendedores con aliados"],["EMP","Danuska Mendoza, Asistente de Empleabilidad y Emprendimiento","Asesorías a emprendedores con aliados"]);
+  // B8 ← campañas (A5) y ferias con municipalidades (A8)
+  const b8=C.B8; b8.integ=[["A5","Campañas de salud con aliados del Estado"],["A8","Ferias y ediciones con municipalidades"]];
+  b8.r+=" La marca también se construye en la comunidad: campañas de salud con la Municipalidad de Independencia y la DIRIS Lima Norte, y ferias y asesorías a emprendedores con municipalidades como Santiago de Surco.";
+  b8.resp.push(["Presencia en la comunidad","Una jornada de salud con 348 atenciones junto al Estado, y ediciones con municipalidades como la Feria Lima Go, con 8 emprendedores."]);
+  b8.p.splice(2,0,[1,"Alcance de las acciones en la comunidad: publicaciones de municipalidades y aliados, menciones en medios y asistentes.","Suma un público que la categoría valora: comunidad y gobiernos locales.",["SAL","GN"],"P"]);
+  TEAM.B8.push(["SAL","Geraldine Guzmán Castillo, Jefa de la Escuela de Salud","Campañas de salud con aliados del Estado"]);
+  // C4 ← Fábrica de Contenidos IA (B3) y Laboratorio Tutor IA de Práctica
+  const c4=C.C4; c4.integ=[["B3","Fábrica de Contenidos IA: el docente diseña con IA"]];
+  c4.r="El Tutor Virtual IA transforma la enseñanza desde dos lados. El docente diseña con IA: la Fábrica de Contenidos IA, con siete agentes especializados y aprobación humana, produce las sesiones, recursos y evaluaciones del curso, y el Laboratorio Tutor IA de Práctica forma a los docentes para diseñar e implementar el tutor en su aula. El estudiante aprende con IA: el tutor lo acompaña 24/7 dentro de Canvas con explicaciones, ejercicios, preparación para evaluaciones y resúmenes del contenido de su curso, y los simuladores le permiten practicar situaciones laborales con retroalimentación inmediata.";
+  c4.resp.unshift(["El docente diseña con IA","La Fábrica de Contenidos IA produce los contenidos del curso con siete agentes; en las sesiones medidas, el guion semanal pasó de 2–3 horas a unos 30 minutos."],["Docentes que implementan el tutor","Laboratorio Tutor IA de Práctica: dos sesiones, dos entregables e implementación en aula; cierra en la última semana de noviembre con resultados de aprendizaje."]);
+  c4.s[0]=3; c4.w.I="Une el diseño docente con IA y el aprendizaje del estudiante con IA en un mismo ciclo; poco común en la educación técnica.";
+  c4.p.splice(1,0,[1,"Resultados del Laboratorio Tutor IA de Práctica: inscritos, asistencia, entregables aprobados, implementaciones en aula y resultados de aprendizaje de sus estudiantes.","Muestra cómo el docente impulsa el tutor desde el diseño y qué cambia en el aprendizaje; cierra esta semana.","IETD","P","Leoncio Orellana"]);
+  c4.p.push([0,"Cifras del piloto de la Fábrica: cursos, productos generados, aprobados y publicados, y tiempos registrados en Jira.","Sustentan el lado del diseño docente con IA.","IETD",null,"Mauricio Méndez"]);
+  const tm=TEAM.C4.find(x=>x[1].startsWith("Mauricio")); if(tm) tm[2]="Implementación técnica del tutor y Fábrica de Contenidos IA";
+  // B6 ← componentes digitales de Ruta Wiñay (A1)
+  const b6=C.B6; b6.integ=[["A1","Alertas de Te Esperamos en Clase y carga automática de egresados"]];
+  b6.r+=" Se suman dos servicios automatizados: las alertas de inasistencia de Te Esperamos en Clase y la carga automática de egresados a la plataforma de seguimiento al egresado.";
+  b6.resp.push(["Servicio automatizado","Alertas automáticas de inasistencia (Te Esperamos en Clase) y carga automática de egresados a la plataforma de seguimiento."]);
+  b6.p.splice(2,0,[1,"Alertas de Te Esperamos en Clase con estudiantes reales: alertas emitidas, estudiantes contactados, derivados y retornos verificados.","Demuestra la eficacia de la plataforma en el servicio al estudiante.","CD","P","Guillermo Abadie"]);
+  b6.p.push([0,"Carga automática de egresados: egresados cargados por esta vía y tiempo ahorrado frente a la carga manual.","Cuantifica el efecto en las operaciones internas.","ALU",null,"Rocío Sánchez"]);
+  TEAM.B6.push(["ALU","Rocío Sánchez, Jefa de Investigación, Innovación y Comunidad Alumni","Plataforma de seguimiento al egresado"]);
+})();
+
+/* Ajustes 26-nov (2): B2 sin Crece Tu Negocio; observaciones sin atribución */
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  TEAM.B2=TEAM.B2.filter(x=>x[0]!=="EMP");
+  const b2=C.B2;
+  b2.integ=[["A5","Brigada SISE Salud en campañas comunitarias"],["A8","Asesorías a emprendedores de la Escuela de Gestión y Negocios"]];
+  b2.r=b2.r.replace("los equipos de estudiantes de varias carreras que asesoran a emprendedores y MYPES junto a aliados del territorio","los estudiantes de la Escuela de Gestión y Negocios que asesoran a emprendedores y MYPES en ediciones intensivas con aliados del territorio");
+  b2.resp=b2.resp.map(x=>x[0]==="Liderazgo en acción: emprendimiento"?[x[0],"Estudiantes de la Escuela de Gestión y Negocios asesoran a emprendedores y MYPES en ediciones intensivas con aliados, como las 4 ediciones con la Municipalidad de Santiago de Surco en 2026."]:x);
+  const rl=b2.p.find(x=>x[1].startsWith("Roles de liderazgo"));
+  rl[2]="En las asesorías el estudiante participa por sus EFSRT; mostrar quién lidera y decide convierte la acción en empoderamiento.";
+  b2.p.push([0,"Cifras de las asesorías sin Crece Tu Negocio: estudiantes, emprendedores atendidos y ediciones en 2026.","Las cifras consolidadas de 2026 incluyen Crece Tu Negocio, que queda fuera del caso.","GN"]);
+  const B=BANCO;
+  B.A8.integ[0][1]="Asesorías a emprendedores de la Escuela de Gestión y Negocios en ediciones intensivas con aliados (sin Crece Tu Negocio).";
+  B.A1.fb="Su postulación dependía de cómo contrasten sus resultados, y no forma parte de los 9 casos que postulan en 2027.";
+  B.A1.fbd=["Va a depender de cómo contrasten los resultados.","No forma parte de los 9 casos que postulan en 2027."];
+  B.A8.fb="Se retira de la postulación 2027 porque tiene un enfoque más filantrópico y porque la participación de los estudiantes se da a través de sus prácticas preprofesionales (EFSRT).";
+  B.B1.fb="No forma parte de los 9 casos que postulan en 2027.";
+  B.B3.fb="No postula como caso propio en 2027: la Fábrica de Contenidos IA se integra al Tutor Virtual IA (C4) como el lado del diseño docente.";
+  ["A4","A5"].forEach(k=>{B[k].fbd=B[k].fbd.map(x=>x.replace(/^Gerencia General: /,"").replace(/^Dirección Académica: /,""))});
+  B.A4.fbd=B.A4.fbd.map(x=>x.replace(/^Recomendación: /,""));
+  B.A4.fb=B.A4.fb.replace(" Se analizará integrarlo al Ecosistema de Cultura e Innovación (B4).","");
+})();
+
+/* Ajustes 26-nov (4): presencia en la comunidad sin Crece Tu Negocio */
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  const b8=C.B8;
+  b8.r=b8.r.replace("y ferias y asesorías a emprendedores con municipalidades como Santiago de Surco.","y asesorías a emprendedores con la Municipalidad de Santiago de Surco, la Línea 1 y Lima Expresa.");
+  b8.resp=b8.resp.map(x=>x[0]==="Presencia en la comunidad"?[x[0],"Una jornada de salud con 348 atenciones junto al Estado, y 119 emprendedores asesorados por estudiantes en 5 ediciones con la Municipalidad de Santiago de Surco, la Línea 1 y Lima Expresa."]:x);
+  const al=b8.p.find(x=>x[1].startsWith("Alcance de las acciones en la comunidad")); if(al) al[5]="Geraldine Guzmán · Escuela de Gestión y Negocios";
+  if(BANCO.A8&&BANCO.A8.integ) BANCO.A8.integ=BANCO.A8.integ.map(x=>x[0]==="B8"?["B8","Asesorías con la Municipalidad de Santiago de Surco, la Línea 1 y Lima Expresa como presencia de la marca en la comunidad."]:x);
+})();
+
+/* Ajustes 26-nov (3): pendientes retirados y sin referencia de integración en los casos */
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  const rm=(k,pre)=>{const n=C[k].p.length;C[k].p=C[k].p.filter(x=>!x[1].startsWith(pre));if(C[k].p.length!==n-1)throw new Error(k+" "+pre)};
+  rm("A3","Base de la encuesta NPS");
+  rm("B8","Vistas e interacciones de la transmisión");
+  rm("B7","Resultados del PAC");
+  rm("C2","Retos Think Up resueltos con equipos");
+  CASES.forEach(c=>{delete c.integ});
+})();
+
+/* Ajustes 30-nov: informes en formato oficial WURI y pendientes sincronizados */
+(function(){
+  const C=Object.fromEntries(CASES.map(c=>[c.c,c]));
+  const W=SP+"w:/s/direccionacademicasise/";
+  const find=(k,pre)=>{const x=C[k].p.find(y=>y[1].startsWith(pre));if(!x)throw new Error(k+" "+pre);return x};
+  const rm=(k,pre)=>{find(k,pre);C[k].p=C[k].p.filter(y=>!y[1].startsWith(pre))};
+  const add=(k,...xs)=>xs.forEach(x=>C[k].p.push(x));
+  const PROY=["Proyección 2027–2029 con 3 a 5 metas numéricas, para el cierre «Al 2029, el éxito del caso se evaluará por…».","WURI valora metas a varios años; hoy el campo de planificación futura no tiene cifras.","ESC"];
+
+  /* A2 */
+  rm("A2","Alianza o intercambio");rm("A2","Postulantes, estudiantes evaluados");
+  add("A2",[0,"Publicación o carta del Grupo IXO o de Mugaritz sobre los pasantes.","Es evidencia de terceros verificable; también suma a la marca (B8).","EHAC",null,"Juneth Valverde"],
+    [0,"Horas de gestión de la Escuela por convocatoria, para el costo institucional por pasante.","Completa el análisis costo-beneficio.","EHAC",null,"Juneth Valverde"],
+    [0,"Postulantes de las convocatorias 2025 y 2026, y los inscritos a Mugaritz 2027.","Muestra qué tan competitivo es el proceso y su continuidad.","EHAC",null,"Juneth Valverde"],
+    [0,"Correo o carta de Gastronomie France sobre las 2 plazas de 2027.","Respalda la ampliación del programa a un segundo país.","EHAC",null,"Juneth Valverde"],
+    [0,...PROY,null,"Juneth Valverde"]);
+  /* B2 */
+  rm("B2","Encuesta breve a los líderes");rm("B2","Cifras de las asesorías sin Crece Tu Negocio");rm("B2","Año de origen de cada club");
+  find("B2","Roles de liderazgo")[5]="Veruska Mori · Geraldine Guzmán";
+  find("B2","Decisiones que tomaron")[5]="Escuela de Gestión y Negocios";
+  find("B2","Organización y líderes del Club de Gastronomía")[5]="Juneth Valverde";
+  find("B2","Organización y líderes de la Brigada")[5]="Geraldine Guzmán";
+  add("B2",[1,"Año de origen de cada club, de los Líderes Pioneros y de la Brigada, con sus actividades anteriores.","Permite presentar la trayectoria del caso y no solo el año 2026.",["GN","ETI","EHAC","SAL"],"C","Los 4 jefes de escuela"],
+    [0,"Carreras de los estudiantes asesores y número de estudiantes distintos (las 98 son participaciones).","Muestra si las asesorías también son intercarreras (suma a C2).","GN",null,"Veruska Mori"],
+    [0,"Qué organizaron los líderes estudiantiles en la Cumbre de Negocios.","Es una decisión estudiantil visible ante empresas y el Estado.","GN",null,"Escuela de Gestión y Negocios"],
+    [0,"Presupuesto anual de los clubes de Gestión y Negocios, Gastronomía y Salud.","Permite calcular el costo por estudiante de forma comparable.",["GN","EHAC","SAL"],null,"Veruska Mori · Juneth Valverde · Geraldine Guzmán"],
+    [0,...PROY,null,"Los 4 jefes de escuela"]);
+  find("B2","Testimonios")[5]="Veruska Mori · Geraldine Guzmán";
+  /* B4 */
+  rm("B4","Cifras de las ediciones anteriores");
+  add("B4",[1,"Año y resultados de las ediciones I a VI del Encuentro y de la I Hackatón.","Permite presentar la trayectoria del ecosistema.","IETD","C","Martín Rengifo"],
+    [1,"SISE Comunicarte como cultura estudiantil: temas, episodios por tema, estudiantes participantes y un episodio de ejemplo con enlace.","Muestra que la cultura también la construyen los estudiantes, que debaten temas actuales y controversiales.","PUB","C","Mirko Bayetto"],
+    [0,"Proyectos de la Hackatón y resumen del VII Encuentro publicados en Innova SISE.","Evidencia pública y verificable del ciclo «compartir».","IETD",null,"Guillermo Abadie"],
+    [0,...PROY,null,"Leoncio Orellana"]);
+  /* B6 */
+  rm("B6","Alertas de Te Esperamos en Clase");rm("B6","Conecta SISE");rm("B6","Carga automática de egresados");rm("B6","Capturas de cada plataforma");
+  find("B6","Tiempo promedio de un trámite")[5]="Kevin Chávez";
+  const ac=find("B6","Horas ahorradas por mes");ac[1]="Resultados y mejoras de la Plataforma de Actas, con las horas ahorradas por cierre de periodo (informe de tiempos).";ac[5]="Kevin Chávez";
+  find("B6","Docentes incorporados")[5]="Silvia Sumari";
+  add("B6",[1,"Año de implementación de cada plataforma y una cifra del «antes» (días de un trámite de grado, horas de cierre de actas).","Permite presentar la trayectoria y el cambio frente al punto de partida.",["IETD","SG"],"C","Leoncio Orellana · Kevin Chávez"],
+    [0,"Beneficios de la carga automática de egresados para Comunidad Alumni, sin cifras.","Describe el efecto en las operaciones internas.","ALU",null,"Rocío Sánchez"],
+    [0,"Publicación institucional sobre la entrega digital de grados y títulos.","Evidencia verificable externamente.","SG",null,"Kevin Chávez"],
+    [0,"Capturas de las plataformas sin datos personales.","El jurado no tiene acceso a los sistemas.",["IETD","SG"],null,"Leoncio Orellana · Kevin Chávez"],
+    [0,...PROY,null,"Leoncio Orellana · Kevin Chávez"]);
+  /* B7 */
+  find("B7","Ahorro anual por frente")[5]="PAC: Mauricio Méndez y Silvia Sumari · SISE TV/Radio: Mirko Bayetto · Catering: Juneth Valverde";
+  find("B7","Confirmar el monto anual")[5]="Mirko Bayetto";
+  rm("B7","Servicios atendidos y estudiantes de SISE Catering");
+  add("B7",[1,"Trayectoria de cada palanca: SISE TV y SISE Radio desde 2021, PAC 2025 frente a 2026 y Catering de 2018 a 2026.","WURI valora la continuidad del caso.",["PUB","IETD","EHAC"],"C","Mirko Bayetto · Mauricio Méndez · Juneth Valverde"],
+    [0,"Estimación o resultados de los pilotos de diseño de cursos con asistentes de IA (horas ahorradas por curso y costo evitado).","Suma una mejora de eficiencia medible al PAC.","IETD",null,"Mauricio Méndez"],
+    [0,"SISE Catering 2026: servicios atendidos, estudiantes, ingresos y metas 2027.","Muestra que el modelo de ingresos continúa.","EHAC",null,"Juneth Valverde"],
+    [0,...PROY,null,"Mauricio Méndez · Mirko Bayetto · Juneth Valverde"]);
+  /* B8 */
+  find("B8","Resultados de la Cumbre")[5]="Escuela de Gestión y Negocios";
+  find("B8","Monto ejecutado por iniciativa")[5]="Las 4 escuelas";
+  const rp=find("B8","Reproducciones del medio propio");rp[1]="Reproducciones del medio propio en 2026.";rp[5]="Mirko Bayetto";
+  add("B8",[1,"Cifras de cada edición de SISE Fashion y nota de la edición 2026 en el blog institucional.","Permite presentar la trayectoria del evento con evidencia propia.","DIS","C","Jacqueline Garaycochea · Comunicaciones"],
+    [0,"Nota oficial del premio de la Copa SEF, si se confirma (desde C2).","Reconocimiento externo que suma a la reputación.","ETI",null,"Juan Manuel Paredes"],
+    [0,...PROY,null,"Jacqueline Garaycochea · Mirko Bayetto · Escuela de Gestión y Negocios"]);
+  /* C2 */
+  const fb=find("C2","Retroalimentación escrita del aliado");fb[1]="Reto Think Up con MEDEX del 11 de noviembre y retroalimentación escrita de MEDEX sobre los MVP.";
+  add("C2",[0,"Resultados de la hackatón de la Cumbre de Negocios, si se suma como proyecto intercarreras.","Sería un segundo proyecto intercarreras validado ante empresas.","GN",null,"Veruska Mori"],
+    [0,...PROY,null,"Juan Manuel Paredes · Geraldine Guzmán · Luis Abel Torres"]);
+  /* C4 */
+  add("C4",[0,"Informe 2025 del tutor virtual en Canvas y mes de inicio del proyecto.","El proyecto empezó en 2025; sus métricas complementan las de 2026.","IETD",null,"Krizia Baylon · Evelyn Sosa"]);
+
+  /* Informe en formato oficial WURI y qué cambió */
+  const D={
+   A3:["IQAl5mQaKwTmTrvw9uv1aBgkAU1AkifXv9kmwUyKFb7xyNw?e=0DeuVf",[
+     "Pasa al formato oficial WURI: campos en español, máximo 999 palabras y resumen en seis momentos con frase de transformación.",
+     "Correcciones de fondo: «cursos virtuales», la metodología de aprendizaje Cycle Learning, ChatGPT para resumir los casos (Claude a futuro con la Fábrica) y sin Gestión Curricular en el primer MVP.",
+     "Las gift cards dejan de ser un problema y pasan a ser un hallazgo de la industria: «una nueva perspectiva para el estudiante».",
+     "Innova SISE aparece como el canal para invitar a los gerentes mentores, y el resumen ya no menciona inversión incremental.",
+     "Nueve anexos de respaldo con las tablas de la ficha anterior: escenarios, antes y después, indicadores, costos y horas docentes."]],
+   C4:["IQBfyCcV7gJ7Q75qOsO1wRKMAf7dXJ5gegCCUulID-yjo4w?e=tviSJY",[
+     "Estrategia en tres niveles: tutor institucional, docente que lee las consultas y tutor que diseña el propio docente con la Fábrica de Contenidos IA.",
+     "Ejemplos reales: los cuatro tutores HTML (Comunicación, Power Skills, Inteligencia Emocional y Kriz-IA, mentor de pitch).",
+     "Datos de Krizia Baylon: 25 cursos, 3,972 estudiantes con acceso, unos S/ 8.4 por estudiante, piloto de Kriz-IA con 4.7 sobre 5 y metas 2027 y 2029.",
+     "El proyecto inicia en 2025 con el tutor en Canvas; queda pendiente el informe 2025.",
+     "Cinco problemas y cinco soluciones con numeración en espejo, y el temor docente a la IA como punto de partida del diagnóstico."]],
+   A2:["IQAz0D6d-wfkQK13G3u7RhLVAUe6cn6rHeMIslrRmCVLMZg?e=XonseW",[
+     "Trayectoria de piloto a escala: convenio en 2025, 4 pasantes en 2026 (unos 21 meses de práctica; los 4 completaron) y temporada 2027 abierta.",
+     "La valoración del Grupo IXO del 5 de noviembre entra como evidencia de terceros.",
+     "El modelo de financiamiento compartido queda explícito: unos US$ 2,184 por pasante y sin desembolso directo de la Escuela.",
+     "Sin nombres de estudiantes hasta contar con su autorización escrita; convenios y seguimiento de uso interno.",
+     "Seis problemas y seis soluciones en espejo; los pasantes en Mugaritz suman a la marca (B8)."]],
+   B2:["IQAV46R_-c5-QJfKj5Gv9BhhAVwth2c7vLshhhFJ0L-Sj6o?e=IqNpab",[
+     "El liderazgo se muestra en acción: 221 de 348 atenciones en la campaña de Independencia y 119 emprendedores asesorados, con Surco en 4 de las 5 ediciones.",
+     "Separa la participación voluntaria de la que se da por EFSRT, como problema y solución propios.",
+     "Pide el año de origen de cada club y de la Brigada para presentar su trayectoria.",
+     "Ejemplos concretos de entorno en sociedad, mercado y gobierno.",
+     "Se retira la encuesta a los líderes; el caso aporta a B8 (comunidad) y a C2 (Enfermería con Fisioterapia)."]],
+   B4:["IQA86KZ2xedAS79OplDnPGCEAQZqH8DbMlEjPrObbwf-s9U?e=3ojtDy",[
+     "Ciclo de cuatro momentos: aprender, experimentar, implementar y compartir.",
+     "Suma el podcast SISE Comunicarte como cultura estudiantil: estudiantes que debaten temas actuales y controversiales.",
+     "Innova SISE se mantiene como el componente que difunde y sostiene el ecosistema.",
+     "Trayectoria: VII Encuentro y II Hackatón, con pendiente de las ediciones anteriores.",
+     "Los proyectos de la Hackatón pasan a un anexo, con la relación entre proyecto, equipo y puesto por confirmar."]],
+   B6:["IQB3GxLrmR1PTbt5jpKjsJSuAYlV_czqO_0KHrz7ky_MMLQ?e=HioBBZ",[
+     "Se retiran Conecta SISE, el CRM WhatsApp–Salesforce y el pendiente de alertas con estudiantes reales.",
+     "La carga automática de egresados solo describe sus beneficios, sin cifras.",
+     "La Plataforma de Actas suma un pendiente de resultados, mejoras y horas ahorradas.",
+     "Pide el año de implementación de cada plataforma y una cifra del «antes».",
+     "La lista de indicadores por plataforma pasa a un anexo."]],
+   B7:["IQBjiEyvgEdiTp4ns8_pQzM4AQ82igtUAFRPzBMasR1QysE?e=VNNEhm",[
+     "Tres palancas con costo evitado o margen calculable; SISE Catering es la única que genera ingresos.",
+     "Cita los pilotos de diseño de cursos con asistentes de IA de la Fábrica de Contenidos.",
+     "Pide el ahorro anual de cada palanca con su cotización externa.",
+     "Trayectoria: SISE TV desde 2021, PAC 2025 frente a 2026 y Catering de 2018 a 2026.",
+     "El medio propio (SISE TV y SISE Radio) aporta a la marca (B8)."]],
+   B8:["IQC1iiBi-K9YQq2CddMDqv4PAWg7jdZshC08-W1aDwOiieE?e=GISr8j",[
+     "Las 9 notas de prensa de SISE Fashion 2026 entran como evidencia de terceros, junto con las ediciones 2023 (MAC) y 2025 (Huaca Pucllana).",
+     "Cita a los pasantes de Gastronomía en España, dos de ellos en Mugaritz.",
+     "La Copa SEF solo se suma si llega la nota oficial.",
+     "Nuevos pendientes: cifras de cada edición de SISE Fashion y nota de la edición 2026 en el blog institucional.",
+     "Hacia 2028 se evaluará la propiedad intelectual de los prototipos de la hackatón de la Cumbre."]],
+   C2:["IQDaywvL0fpLRYzmIg0ozlDtARAQDxLzc5hXQkXc8aAKIqs?e=WfHEi6",[
+     "Se presenta como piloto y escala: HealthTech Challenge, retos Think Up, hackatón de la SBS y 10 equipos presupuestados para 2027.",
+     "Suma la Brigada SISE Salud (Enfermería con Fisioterapia) como ejemplo intercarreras.",
+     "La hackatón de la Cumbre de Negocios queda por confirmar con Veruska Mori.",
+     "El 86% de valoración sale de los campos hasta confirmar su fuente.",
+     "Hacia 2028 se evaluará la propiedad intelectual de los MVP."]]
+  };
+  Object.entries(D).forEach(([k,[u,ch]])=>{C[k].wuri={link:W+u,ch}});
+})();
+
+const POST=CASES.filter(c=>!c.banco);
+
+/* Cálculos */
+const pct=s=>Math.round(s/15*100);
+const rango=p=>p>=80?"listo":p>=70?"alto":p>=60?"medio":"inicial";
+const RN={listo:"Listo",alto:"Avance alto",medio:"Avance medio",inicial:"Avance inicial"};
+const VAR={listo:"var(--listo)",alto:"var(--alto)",medio:"var(--medio)",inicial:"var(--inicial)"};
+CASES.forEach(c=>{
+  c.t=c.s.reduce((a,b)=>a+b,0);
+  const up=new Set(c.p.filter(x=>x[0]&&x[4]).map(x=>x[4]));
+  c.pot=DIMS.reduce((a,[k],i)=>a+Math.min(3,c.s[i]+(up.has(k)?1:0)),0);
+  c.pc=pct(c.t);c.pp=pct(c.pot);c.rg=rango(c.pc);c.eje=c.c[0];c.slug="caso-"+c.c.toLowerCase();
+});
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const ic=id=>`<svg class="i"><use href="#${id}"/></svg>`;
+document.querySelectorAll("[data-count]").forEach(el=>el.textContent=(el.dataset.count==="total"?POST:el.dataset.count==="banco"?CASES.filter(c=>c.banco):POST.filter(c=>c.rg===el.dataset.count)).length);
+
+/* Cronograma */
+(function(){
+  const steps=[
+    {d:"17–22 nov",t:"Análisis de las fichas",s:[2026,10,17],e:[2026,10,22]},
+    {d:"23–24 nov",t:"Envío de pendientes a cada área",s:[2026,10,23],e:[2026,10,24]},
+    {d:"25 nov – 4 dic",t:"Las áreas completan y entregan sus pendientes",s:[2026,10,25],e:[2026,11,4],key:1},
+    {d:"26–30 nov",t:"Informes de los 9 casos en formato oficial WURI",s:[2026,10,26],e:[2026,10,30]},
+    {d:"5–10 dic",t:"Actualización de fichas, carga y revisión en el sistema WURI",s:[2026,11,5],e:[2026,11,10]},
+    {d:"11 dic",t:"Envío de la postulación",s:[2026,11,11],e:[2026,11,11],key:1},
+    {d:"Mayo 2027",t:"Publicación del ranking (Hanseatic League of Universities)",s:[2027,4,1],e:[2027,4,31]}
+  ];
+  let today;
+  try{const l=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Lima"}));today=new Date(l.getFullYear(),l.getMonth(),l.getDate())}catch(e){today=new Date()}
+  const D=a=>new Date(a[0],a[1],a[2]);
+  document.getElementById("tl").innerHTML=steps.map(x=>{
+    const st=today>D(x.e)?"done":today>=D(x.s)?"now":"next";
+    const lab={done:"Completado",now:"En curso",next:"Por iniciar"}[st];
+    return `<div class="${st}${x.key?" key":""}"><b>${x.d}</b>${esc(x.t)}<br><span class="st">${lab}</span></div>`}).join("");
+})();
+
+/* Filtros y barras */
+const state={eje:"todos",rango:"todos"};
+function mkChips(id,opts,key){
+  const g=document.getElementById(id);
+  opts.forEach(([v,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.dataset.v=v;b.setAttribute("aria-pressed",v==="todos");
+    b.onclick=()=>{state[key]=v;g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));bars()};g.appendChild(b)});
+}
+mkChips("f-eje",[["todos","Todos"],["A","Eje A"],["B","Eje B"],["C","Eje C"]],"eje");
+mkChips("f-rango",[["todos","Todos"],["listo","Listo"],["alto","Avance alto"],["medio","Avance medio"]],"rango");
+const visible=c=>(state.eje==="todos"||c.eje===state.eje)&&(state.rango==="todos"||c.rg===state.rango);
+const sorted=[...POST].sort((a,b)=>b.pc-a.pc||b.pp-a.pp||a.c.localeCompare(b.c));
+function bars(){
+  document.getElementById("barlist").innerHTML=sorted.filter(visible).map(c=>{const col=VAR[c.rg];
+    return `<a class="barrow" href="#${c.slug}" title="${esc(c.c+" · "+c.n+": "+c.pc+"% actual, "+c.pp+"% posible")}">
+      <div class="lbl"><b>${c.c}</b><span>${esc(c.n)}${c.cond?' <em class="condt">· condicionado a métricas</em>':""}</span></div>
+      <div class="track" aria-hidden="true">
+        <i class="potf" style="left:0;width:${c.pp}%;background:${col}"></i>
+        <i style="left:0;width:${c.pc}%;background:${col}"></i>
+        <i class="tick" style="left:60%"></i><i class="tick" style="left:70%"></i><i class="tick" style="left:80%"></i>
+        ${c.pp>c.pc?`<i class="potm" style="left:calc(${c.pp}% - 1px)"></i>`:""}
+      </div>
+      <div class="val"><b style="color:${col}">${c.pc}%</b>${c.pp>c.pc?` <span class="muted">→ ${c.pp}%</span>`:""}</div></a>`}).join("")
+    ||`<p class="muted" style="padding:8px 4px">Ningún caso coincide con este filtro.</p>`;
+}
+document.getElementById("wlist").innerHTML=POST.filter(c=>c.wuri).sort((a,b)=>a.c.localeCompare(b.c)).map(c=>`<div class="wcard">
+  <div class="wc-h"><span class="code">${c.c}</span><div><b>${esc(c.n)}</b><small>${esc(c.cat)}</small></div></div>
+  <p>${esc(c.wuri.ch[0])}</p>
+  <div class="wc-a"><a class="btn primary" href="${esc(c.wuri.link)}" target="_blank" rel="noopener">${ic("i-doc")}Informe WURI${ic("i-ext")}</a><a class="btn" href="#${c.slug}">Qué cambió${ic("i-next")}</a></div></div>`).join("");
+document.getElementById("scale").innerHTML=[0,20,40,60,70,80,100].map(v=>`<span style="left:${v}%">${v}%</span>`).join("");
+bars();
+
+/* Página de caso */
+const ORDER=CASES.map(c=>c.slug);
+let lastList="avance";
+function caseView(c){
+  const i=ORDER.indexOf(c.slug),prev=CASES[i-1],next=CASES[i+1];
+  const crit=DIMS.map(([k,l],j)=>{const p=Math.round(c.s[j]/3*100);
+    return `<div class="cr"><span class="n">${l}</span><span class="t"><i style="width:${p}%;background:${VAR[c.rg]}"></i></span><span class="v">${p}%</span><span class="why">${esc(c.w[k])}</span></div>`}).join("");
+  const pend=[...c.p].sort((a,b)=>b[0]-a[0]).map(([pr,t,wy,a,d,rp])=>`<div class="pend-row${pr?" prio":""}">
+      <div><span class="tag ${pr?"t-prio":"t-comp"}">${pr?"Prioritario":"Complementario"}</span>${pr&&d?`<span class="dim">Sube ${DIMN[d]}</span>`:""}</div>
+      <div><span class="what">${esc(t)}</span><span class="wy">${esc(wy)}</span></div>
+      <div class="area">${[].concat(a).map(k=>`<b>${esc(AREAS[k])}</b>${esc(rp||respOf(c,k))}`).join("")}</div></div>`).join("");
+  const T=TEAM[c.c]||[];const by=T.map(()=>({p:0,c:0}));
+  c.p.forEach(([pr,,,a,,rp])=>[].concat(a).forEach(k=>{const nm=rp||respOf(c,k);let j=T.findIndex(x=>x[0]===k&&nm&&x[1].includes(nm));if(j<0)j=T.findIndex(x=>x[0]===k);if(j>=0)by[j][pr?"p":"c"]++}));
+  const cnt=n=>(!n.p&&!n.c)?"":`<span class="cnt">${n.p?`<span class="tag t-prio">${n.p} prioritario${n.p>1?"s":""}</span>`:""}${n.c?`<span class="tag t-comp">${n.c} complementario${n.c>1?"s":""}</span>`:""}</span>`;
+  const teamRows=T.map(([k,r,rol],j)=>`<div class="team-row"><div class="ar-n"><i class="dot" style="background:${areaCol(k)}"></i>${esc(AREAS[k])}</div><div class="rs"><b>${esc(r)}</b><span>${esc(rol)}</span>${cnt(by[j])}</div></div>`).join("");
+  const calcRows=DIMS.map(([k,l],j)=>{const pr=c.p.filter(x=>x[0]&&x[4]===k);const up=pr.length&&c.s[j]<3?1:0;
+    return `<tr><td><b>${l}</b></td><td class="num">${c.s[j]}</td><td>${pr.length?pr.map(x=>esc(x[1])).join("<br>"):'<span class="muted">Sin pendiente prioritario</span>'}</td><td class="num">${up?"+1":"—"}</td><td class="num"><b>${c.s[j]+up}</b></td></tr>`}).join("");
+  const posV=DIMS.map(([k],j)=>Math.min(3,c.s[j]+(c.p.some(x=>x[0]&&x[4]===k)?1:0)));
+  const r100=DIMS.map(([k,l],j)=>posV[j]<3?`<div class="r100-row"><div><b>${l}</b><small>${posV[j]} de 3 → 3 de 3</small></div><div>${esc((R100[c.c]||{})[k]||"")}</div></div>`:"").join("");
+  const falta=15-c.pot;
+  const calc=`<div class="calc-table"><table><thead><tr><th>Criterio</th><th>Actual</th><th>Pendiente prioritario que lo sube</th><th>Suma</th><th>Posible</th></tr></thead><tbody>${calcRows}</tbody>
+      <tfoot><tr><td><b>Total</b></td><td class="num"><b>${c.t}</b></td><td></td><td class="num">+${c.pot-c.t}</td><td class="num"><b>${c.pot}</b></td></tr></tfoot></table></div>
+      <div class="calc-res"><div><span class="muted">Avance actual</span><span class="eq num">${c.t} ÷ 15 = <b style="color:${VAR[c.rg]}">${c.pc}%</b></span><span class="pill p-${c.rg}">${RN[c.rg]}</span></div>
+      <div><span class="muted">Avance posible</span><span class="eq num">${c.pot} ÷ 15 = <b style="color:${VAR[rango(c.pp)]}">${c.pp}%</b></span><span class="pill p-${rango(c.pp)}">${RN[rango(c.pp)]}</span></div></div>`;
+  const gain=c.pp-c.pc;
+  const backLabel={"como-evaluamos":"Volver a cómo evaluamos",avance:"Volver al avance por proyecto",categorias:"Volver a casos por categoría","wuri-2028":"Volver a WURI 2028 y otros concursos"}[lastList]||"Volver";
+  const navbar=`<div class="casebar">
+      <a class="btn" href="#${lastList}">${ic("i-back")}${backLabel}</a>
+      <div class="pager">
+        <a class="btn" href="#${prev?prev.slug:""}" ${prev?"":"disabled aria-disabled=\"true\""}>${ic("i-prev")}${prev?prev.c:"Anterior"}</a>
+        <a class="btn" href="#${next?next.slug:""}" ${next?"":"disabled aria-disabled=\"true\""}>${next?next.c:"Siguiente"}${ic("i-next")}</a>
+      </div></div>`;
+  return `${navbar}
+    ${c.cond?`<div class="bannerb cond"><b>Postula en WURI 2027 · condicionado a sus métricas</b><span>${esc(c.cond)}</span></div>`:""}
+    ${c.banco?`<div class="bannerb"><b>No postula en WURI 2027 · Banco de proyectos para WURI 2028 y otros concursos</b><span>${esc(c.banco.fb)}</span>${c.banco.integ&&c.banco.integ.length?`<span>Parte de su información se integra en: ${c.banco.integ.map(([k])=>`<a href="#caso-${k.toLowerCase()}">${k}</a>`).join(", ")}.</span>`:""}<a href="#wuri-2028">Ver qué necesita y dónde presentarlo</a></div>`:""}
+    <div class="chead">
+      <span class="code">${c.c}</span>
+      <div><div class="eyebrow">${esc(c.c+" · "+c.cat)}</div><h2>${esc(c.full)}</h2>
+        <div class="meta">${esc(c.area)}</div></div>
+      <div class="score"><b class="num" style="color:${VAR[c.rg]}">${c.pc}%</b><span class="pill p-${c.rg}">${RN[c.rg]}</span></div>
+    </div>
+    ${c.wuri?`<div class="wdoc"><div class="wdoc-h"><div><div class="blk-t">Informe en formato oficial WURI 2027</div><p>Versión para cargar en el sistema WURI, con los pendientes en amarillo y los anexos de respaldo.</p></div>
+      <a class="btn primary" href="${esc(c.wuri.link)}" target="_blank" rel="noopener">${ic("i-doc")}Abrir informe WURI${ic("i-ext")}</a></div>
+      <div class="blk-t" style="margin-top:12px">Qué cambió respecto a la ficha anterior</div>
+      <ul class="resp">${c.wuri.ch.map(t=>`<li>${ic("i-check")}<span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
+    <div class="cgrid">
+      <div>
+        <div class="blk"><div class="blk-t">De qué trata</div><p>${esc(c.r)}</p></div>
+        ${c.integ?`<div class="blk integ"><div class="blk-t">Integra información de</div><ul>${c.integ.map(([k,t])=>`<li><a href="#caso-${k.toLowerCase()}">${k}</a><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
+        <div class="blk"><div class="blk-t">Cómo responde a la categoría</div>
+          <ul class="resp">${c.resp.map(([h,t])=>`<li>${ic("i-arrow")}<span><b>${esc(h)}.</b> ${esc(t)}</span></li>`).join("")}</ul></div>
+        <div class="blk catbox"><div class="blk-t">Lo que WURI evalúa en ${c.c}</div><h3>${esc(c.cat)}</h3>
+          <ul>${c.th.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+      </div>
+      <div>
+        <div class="blk"><div class="blk-t">Por qué está en ${c.pc}% · ${c.t} de 15 puntos</div><div class="crit">${crit}</div></div>
+      </div>
+    </div>
+    <div class="blk" style="margin-top:26px"><div class="blk-t">Áreas y responsables según la ficha</div><div class="team">${teamRows}</div></div>
+    <div class="blk" style="margin-top:26px"><div class="blk-t">Qué falta para competir mejor · entrega al 4 de diciembre</div>
+      <div class="pend">${pend}</div></div>
+    <div class="blk" style="margin-top:26px"><div class="blk-t">Cálculo del avance</div><div class="calc">${calc}</div></div>
+    <div class="more" style="margin-top:26px"><p><b>${c.wuri?"Ficha anterior":"Ver más"}.</b> ${c.wuri?"Ficha del área con la que se hizo este análisis":"Informe completo del caso"}: ${esc(c.proj)}.</p>
+      <a class="btn${c.wuri?"":" primary"}" href="${esc(c.link)}" target="_blank" rel="noopener">${ic("i-doc")}${c.wuri?"Ver ficha anterior":"Ver informe completo"}${ic("i-ext")}</a></div>
+    <div class="blk" style="margin-top:26px"><div class="blk-t">Ruta al 100% · próximo paso 2027</div>
+      <div class="r100">${falta>0?`<p>Con sus pendientes prioritarios el caso llega a <b>${c.pp}%</b>. Para llegar a 100% le faltan ${falta} punto${falta>1?"s":""}, que son el próximo paso del proyecto en 2027:</p>${r100}`:`<p class="full">Con sus pendientes prioritarios el caso alcanza el 100%.</p>`}</div></div>
+    ${navbar.replace('class="casebar"','class="casebar bottom"')}`;
+}
+
+/* Casos por categoría */
+const CATS={
+ A:["Apoyo y Compromiso Estudiantil","Movilidad Estudiantil","Aplicación Industrial","Cultura Emprendedora","Gestión de Crisis","Ética e Integridad","Incertidumbre Global y Riesgo Geopolítico","ODS y ESG"],
+ B:["Liderazgo Visionario","Gestión con Empoderamiento","Transformación Digital e IA","Cultura/Valores","Financiamiento Sostenible","Infraestructura y Tecnología","Costo-Beneficio","Marca y Reputación"],
+ C:["Proyecto de Investigación Representativo","Investigación Interdisciplinaria","Innovación Curricular","Enseñanza con IA","Transferencia de Conocimiento","Innovación Social Inclusiva","Start-ups Universitarias","Transferencia Tecnológica"],
+ D:["GCG-1 Capital Humano","GCG-2 Investigación e Innovación","GCG-3 Equidad y Acceso","GCG-4 Paz y Seguridad","NSG-1","NSG-2","NSG-3","NSG-4"]
+};
+const EJEN={A:"Eje A · Para quién",B:"Eje B · Cómo",C:"Eje C · Qué",D:"Eje D · Con quién"};
+document.getElementById("map").innerHTML=Object.keys(CATS).map(e=>`<div class="map-row"><div class="map-eje">${EJEN[e]}</div>${CATS[e].map((n,i)=>{
+  const code=e+(i+1),c=CASES.find(x=>x.c===code);
+  if(c&&c.banco)return `<a class="cell bco" href="#${c.slug}"><b>${code}</b><span class="ct">${esc(n)}</span><span class="cn">${esc(c.n)}</span><span class="tg">Banco · WURI 2028</span></a>`;
+  return c?`<a class="cell on" href="#${c.slug}" style="border-left-color:${VAR[c.rg]}"><b>${code}</b><span class="ct">${esc(n)}</span><span class="cn">${esc(c.n)}${c.cond?" *":""}</span><span class="pc num" style="color:${VAR[c.rg]}">${c.pc}%<small> → ${c.pp}%</small></span></a>`
+          :`<div class="cell"><b>${code}</b><span>${esc(n)}</span></div>`}).join("")}</div>`).join("");
+
+/* Banco WURI 2028 */
+document.getElementById("bancoBars").innerHTML=CASES.filter(c=>c.banco).sort((a,b)=>b.pc-a.pc||a.c.localeCompare(b.c)).map(c=>`<a class="barrow" href="#${c.slug}" title="${esc(c.c+" · "+c.n+": "+c.pc+"% actual, "+c.pp+"% posible")}">
+  <div class="lbl"><b>${c.c}</b><span>${esc(c.n)}</span></div>
+  <div class="track" aria-hidden="true">
+    <i class="potf" style="left:0;width:${c.pp}%;background:#575153"></i>
+    <i style="left:0;width:${c.pc}%;background:#575153"></i>
+    <i class="tick" style="left:60%"></i><i class="tick" style="left:70%"></i>
+    <i class="potm" style="left:calc(80% - 1px);background:var(--rojo)"></i>
+  </div>
+  <div class="val"><b>${c.pc}%</b> <span class="muted">→ ${c.pp}%</span></div></a>`).join("");
+document.getElementById("scale2").innerHTML=[0,20,40,60,70,80,100].map(v=>`<span style="left:${v}%">${v}%</span>`).join("");
+document.getElementById("banco").innerHTML=CASES.filter(c=>c.banco).map(c=>`<div class="bk">
+  <div class="bk-h"><div class="ti"><span class="code">${c.c}</span><div><h3>${esc(c.n)}</h3><small>${esc(c.cat)} · ${esc(c.area)}</small></div></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill p-banco">Avance actual ${c.pc}%</span><a class="btn" href="#${c.slug}">Ver detalle del caso${ic("i-next")}</a></div></div>
+  <div class="fbbox"><div class="blk-t">Observaciones</div>
+    <p class="fbq">${esc(c.banco.fb)}</p>
+    ${c.banco.fbd?`<ul class="fbd${c.banco.fbd.length>4?" two":""}">${c.banco.fbd.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>
+  ${c.banco.integ&&c.banco.integ.length?`<div class="integ"><div class="blk-t">Se integra en WURI 2027</div><ul>${c.banco.integ.map(([k,t])=>`<li><a href="#caso-${k.toLowerCase()}">${k}</a><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
+  <div class="bk-g">
+    <div><div class="blk-t">Qué necesita para competir</div><ul>${c.banco.need.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="muted" style="margin-top:8px"><b>Cuándo:</b> ${esc(c.banco.when)}</p></div>
+    <div><div class="blk-t">Dónde presentarlo</div><ul>${c.banco.cont.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div></div>`).join("");
+
+/* Router por hash */
+const VIEWS=["como-evaluamos","avance","categorias","wuri-2028"];
+const POS={};let cur=null;
+function route(){
+  const h=(location.hash||"").slice(1)||"como-evaluamos";
+  const c=CASES.find(x=>x.slug===h);
+  const v=c?"caso":(VIEWS.includes(h)?h:"como-evaluamos");
+  if(cur&&cur!=="caso"&&c)POS[cur]=window.scrollY;
+  const back=!c&&cur==="caso"&&POS[v]!=null;
+  cur=v;
+  if(!c)lastList=v;
+  ["como-evaluamos","avance","categorias","wuri-2028","caso"].forEach(id=>document.getElementById("v-"+id).hidden=(id!==v));
+  if(c)document.getElementById("v-caso").innerHTML=caseView(c);
+  document.querySelectorAll("#navlinks a").forEach(a=>a.setAttribute("aria-current",(c?lastList:v)===a.dataset.v?"page":"false"));
+  if(back){window.scrollTo({top:POS[v],behavior:"auto"});return}
+  const nav=document.querySelector(".nav");
+  const y=nav.getBoundingClientRect().top+window.scrollY;
+  if(window.scrollY>y)window.scrollTo({top:y,behavior:"auto"});
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+
+</body></html>
